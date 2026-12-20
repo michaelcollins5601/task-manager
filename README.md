@@ -1,6 +1,6 @@
 # Personal task manager
 
-A Hebrew task list and daily journal for one person. The Python server and the database run on your computer. Daily use works offline.
+A Hebrew and English task list and daily journal for one person. The Python server and the database run on your computer. Daily use works offline.
 
 ## Run locally
 
@@ -21,6 +21,9 @@ Open [the local app](http://127.0.0.1:8765/) in a modern browser. Keep the termi
 
 ## Daily use
 
+- Switch languages with **English** or **עברית** at the top. The browser remembers the choice. Built-in categories have localized labels. Custom names and notes keep their original text.
+- Use the pencil by a category heading to rename it. For an empty or completed category, select it in the add form to find the pencil.
+- Use the folder arrow on a task to move it to an existing or new category. The task keeps its note, completion state and journal history.
 - Add a task with the button at the top or the plus sign beside a group. Press Enter to save.
 - Click a name or note to edit it. Press Enter to save or Escape to cancel. Hover over a row to reveal an empty note.
 - Select an activity in the journal to record it on the displayed date. Select it again to undo. Click the current star a second time to clear the rating.

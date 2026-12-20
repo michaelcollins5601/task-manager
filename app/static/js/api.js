@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 const error = document.querySelector("#error");
 const retry = error.querySelector("button");
 const pending = [];
@@ -13,7 +14,8 @@ export async function read(path) {
 }
 
 export function showError(message, tryAgain) {
-  error.querySelector("span").textContent = message;
+  error.querySelector("span").dataset.text = message;
+  error.querySelector("span").textContent = t(message);
   error.hidden = false;
   retry.onclick = () => {
     error.hidden = true;
@@ -51,7 +53,7 @@ async function flush() {
       pending.shift();
     }
   } catch {
-    showError("השינויים עדיין לא נשמרו. כדאי לבדוק שהשרת המקומי פועל.", flush);
+    showError("saveError", flush);
   } finally {
     busy = false;
   }
@@ -65,7 +67,7 @@ window.addEventListener("beforeunload", (event) => {
 // Keep its dialog open until the server acknowledges the entire operation.
 export async function deleteCategory(name, items) {
   if (pending.length) {
-    throw new Error("יש שינויים שטרם נשמרו. יש להשלים את השמירה לפני המחיקה.");
+    throw new Error(t("pendingDelete"));
   }
   const response = await fetch("/api/categories", {
     method: "DELETE",
@@ -74,20 +76,20 @@ export async function deleteCategory(name, items) {
     signal: AbortSignal.timeout(10000),
   });
   if (response.status === 409) {
-    throw new Error("רשימת המשימות השתנתה. יש לרענן את הדף ולבדוק את הרשימה לפני המחיקה.");
+    throw new Error(t("conflict"));
   }
-  if (!response.ok) throw new Error("המחיקה נכשלה. אפשר לנסות שוב.");
+  if (!response.ok) throw new Error(t("deleteError"));
 }
 
 export async function renameCategory(name, newName) {
-  if (pending.length) throw new Error("יש להמתין לשמירת השינויים ולנסות שוב.");
+  if (pending.length) throw new Error(t("pending"));
   const response = await fetch("/api/categories", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name, new_name: newName }),
     signal: AbortSignal.timeout(10000),
   });
-  if (response.status === 409) throw new Error("כבר קיימת קטגוריה בשם הזה.");
-  if (response.status === 404) throw new Error("הקטגוריה השתנתה. יש לרענן את הדף.");
-  if (!response.ok) throw new Error("שינוי השם נכשל. אפשר לנסות שוב.");
+  if (response.status === 409) throw new Error(t("duplicate"));
+  if (response.status === 404) throw new Error(t("missing"));
+  if (!response.ok) throw new Error(t("renameError"));
 }

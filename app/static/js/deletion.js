@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 const dialog = document.querySelector("#confirm-delete");
 const form = dialog.querySelector("form");
 const error = dialog.querySelector("#delete-error");
@@ -17,7 +18,7 @@ export function confirmDeletion({ title, name, description, beforeDelete, onDele
       if (beforeDelete) await beforeDelete();
     } catch (reason) {
       error.textContent = reason.constructor === Error
-        ? reason.message : "לא התקבל אישור מהשרת. אפשר לנסות שוב.";
+        ? reason.message : t("noResponse");
       error.hidden = false;
       return;
     } finally {

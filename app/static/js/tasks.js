@@ -1,3 +1,4 @@
+import { categoryLabel, t, categoryWarning } from "./i18n.js";
 import { deleteCategory, remove, save } from "./api.js";
 import { confirmDeletion } from "./deletion.js";
 import { editCategory, chooseCategory } from "./category-editor.js";
@@ -26,7 +27,7 @@ function editable(item, field, onSave) {
     control.classList.toggle("blank", !item[field]);
     if (!item[field]) {
       const hint = document.createElement("span");
-      hint.textContent = "הוספת הערה";
+      hint.textContent = t("addNote");
       control.append(icon("art"), hint);
     }
   }
@@ -37,7 +38,7 @@ function editable(item, field, onSave) {
     input.value = item[field];
     input.dir = "auto";
     input.maxLength = isName ? 120 : 300;
-    input.setAttribute("aria-label", isName ? "שם המשימה" : "הערה");
+    input.setAttribute("aria-label", isName ? t("taskName") : t("note"));
     control.replaceWith(input);
     input.focus();
     input.select();
@@ -62,11 +63,10 @@ function editable(item, field, onSave) {
   return control;
 }
 
-export function setupTasks(items, categoryNames, journal) {
+export function setupTasks(items, categories, journal) {
   const groups = document.querySelector("#groups");
   const finished = document.querySelector("#finished");
   const empty = document.querySelector("#empty");
-  const categories = new Set(categoryNames);
 
   function persist(item, editing = false) {
     const { id, ...data } = item;
@@ -83,7 +83,7 @@ export function setupTasks(items, categoryNames, journal) {
   }, confirmCategory, rename);
 
   function rename(name) {
-    editCategory(name, newName => {
+    editCategory(name, categories, newName => {
       const names = [...categories];
       categories.clear();
       for (const value of names) categories.add(value === name ? newName : value);
@@ -108,9 +108,9 @@ export function setupTasks(items, categoryNames, journal) {
 
   function confirmDelete(item, row) {
     confirmDeletion({
-      title: "למחוק את המשימה",
+      title: t("deleteTaskQuestion"),
       name: item.name,
-      description: "המשימה וההערה שלה יימחקו לצמיתות. סימונים שכבר נשמרו ביומן יישארו בו.",
+      description: t("deleteTaskDetail"),
       onDelete() {
         const index = [...document.querySelectorAll(".row")].indexOf(row);
         remove("/api/items/" + item.id);
@@ -127,16 +127,10 @@ export function setupTasks(items, categoryNames, journal) {
   function confirmCategory(name) {
     const removed = items.filter(item => item.group_name === name);
     const completed = removed.filter(item => item.finished).length;
-    const count = removed.length === 1 ? "משימה אחת" : removed.length + " משימות";
-    const details = completed === 1 ? "משימה אחת כבר הושלמה. "
-      : completed > 1 ? completed + " מהן כבר הושלמו. " : "";
     confirmDeletion({
-      title: "למחוק את הקטגוריה",
-      name,
-      description: removed.length
-        ? "בקטגוריה יש " + count + ". " + details +
-          "הקטגוריה וכל המשימות שבה יימחקו לצמיתות. הסימונים ביומן יישמרו."
-        : "הקטגוריה ריקה ותוסר מרשימת התחומים.",
+      title: t("deleteCategoryQuestion"),
+      name: categoryLabel(name, categories),
+      description: categoryWarning(removed.length, completed),
       beforeDelete: () => deleteCategory(name, removed),
       onDelete() {
         categories.delete(name);
@@ -174,16 +168,16 @@ export function setupTasks(items, categoryNames, journal) {
     const trash = button("", "delete", "trash");
     trash.onclick = () => confirmDelete(item, row);
     function labels() {
-      const action = item.finished ? "החזרת משימה לרשימה" : "סימון כהושלמה";
+      const action = item.finished ? t("restore") : t("complete");
       toggle.title = action;
       toggle.setAttribute("aria-label", action + " " + item.name);
-      move.title = "העברה לקטגוריה אחרת";
-      move.setAttribute("aria-label", "העברת משימה " + item.name);
-      trash.title = "מחיקת משימה";
-      trash.setAttribute("aria-label", "מחיקת משימה " + item.name);
-      name.setAttribute("aria-label", "עריכת שם " + item.name);
-      const noteLabel = item.note ? "עריכת הערה עבור " + item.name + ", " + item.note
-        : "הוספת הערה עבור " + item.name;
+      move.title = t("move");
+      move.setAttribute("aria-label", t("moveTask") + item.name);
+      trash.title = t("deleteTask");
+      trash.setAttribute("aria-label", t("deleteTaskLabel") + item.name);
+      name.setAttribute("aria-label", t("editName") + item.name);
+      const noteLabel = item.note ? t("editNoteFor") + item.name + ", " + item.note
+        : t("addNoteFor") + item.name;
       note.setAttribute("aria-label", noteLabel);
       note.title = noteLabel;
     }
@@ -213,14 +207,15 @@ export function setupTasks(items, categoryNames, journal) {
       const section = document.createElement("section");
       const header = document.createElement("header");
       const title = document.createElement("h2");
-      title.append(icon(groupIcons.get(name) || "folder"), name);
-      const plus = button("הוספת משימה בתחום " + name, "icon-button", "plus");
+      const label = categoryLabel(name, categories);
+      title.append(icon(groupIcons.get(name) || "folder"), label);
+      const plus = button(t("addIn") + label, "icon-button", "plus");
       plus.onclick = () => composer.showForm(name, section, plus);
       const actions = document.createElement("div");
       actions.className = "group-actions";
-      const trash = button("מחיקת הקטגוריה " + name, "delete", "trash");
+      const trash = button(t("deleteCategory") + label, "delete", "trash");
       trash.onclick = () => confirmCategory(name);
-      const pencil = button("שינוי שם הקטגוריה " + name, "rename icon-button", "art");
+      const pencil = button(t("renameCategory") + label, "rename icon-button", "art");
       pencil.onclick = () => rename(name);
       actions.append(pencil, trash, plus);
       header.append(title, actions);
@@ -235,4 +230,5 @@ export function setupTasks(items, categoryNames, journal) {
   }
 
   render();
+  return render;
 }

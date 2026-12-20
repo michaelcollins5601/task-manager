@@ -1,14 +1,8 @@
+import { categoryLabel, t, locale } from "./i18n.js";
 import { read, save } from "./api.js";
 import { icon } from "./icons.js";
 
-const descriptions = [
-  "אפשר לדרג את היום",
-  "הרבה פחות ממה שציפיתי",
-  "פחות ממה שציפיתי",
-  "בהתאם לציפיות",
-  "מעל לציפיות",
-  "הרבה מעבר לציפיות",
-];
+const describeRating = value => t("rating" + value);
 
 // Use local calendar components, even when UTC is already on another day.
 export function dayKey(date) {
@@ -16,7 +10,7 @@ export function dayKey(date) {
   return [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join("-");
 }
 
-export function setupJournal(items, date, entry) {
+export function setupJournal(items, date, entry, categories) {
   const journal = document.querySelector("#journal");
   const time = journal.querySelector("time");
   const today = document.querySelector("#today");
@@ -37,11 +31,11 @@ export function setupJournal(items, date, entry) {
   function showDate() {
     const now = new Date();
     time.dateTime = dayKey(date);
-    time.textContent = date.toLocaleDateString("he-IL", {
+    time.textContent = date.toLocaleDateString(locale(), {
       weekday: "long", day: "numeric", month: "long",
       year: date.getFullYear() === now.getFullYear() ? undefined : "numeric",
     });
-    today.textContent = dayKey(now) === dayKey(date) ? "היום" : "חזרה להיום";
+    today.textContent = dayKey(now) === dayKey(date) ? t("today") : t("backToday");
   }
 
   async function openDay(target) {
@@ -97,7 +91,7 @@ export function setupJournal(items, date, entry) {
       chip.type = "button";
       chip.dataset.id = item.id;
       chip.className = "chip";
-      chip.title = item.group_name;
+      chip.title = categoryLabel(item.group_name, categories);
       chip.setAttribute("aria-pressed", selected.has(item.id));
       const label = document.createElement("bdi");
       label.textContent = item.name;
@@ -118,7 +112,7 @@ export function setupJournal(items, date, entry) {
       if (!archived.has(id)) continue;
       const record = document.createElement("span");
       record.className = "chip archived";
-      record.title = "פעילות שנשמרה ביומן לאחר מחיקת המשימה";
+      record.title = t("archived");
       const label = document.createElement("bdi");
       label.textContent = archived.get(id);
       record.append(icon("check"), label);
@@ -133,16 +127,16 @@ export function setupJournal(items, date, entry) {
     for (const [index, star] of [...stars.children].entries()) {
       star.classList.toggle("filled", index < value);
       star.setAttribute("aria-pressed", rating === index + 1);
-      star.title = rating === index + 1 ? "ביטול הדירוג" : descriptions[index + 1];
+      star.setAttribute("aria-label", (index + 1) + t("outOfFive") + describeRating(index + 1));
+      star.title = rating === index + 1 ? t("clearRating") : describeRating(index + 1);
     }
-    description.textContent = descriptions[value];
+    description.textContent = describeRating(value);
   }
 
   for (let value = 1; value <= 5; value++) {
     const star = document.createElement("button");
     star.type = "button";
     star.append(icon("star"));
-    star.setAttribute("aria-label", value + " מתוך 5, " + descriptions[value]);
     star.onpointerenter = event => {
       if (event.pointerType === "mouse") showRating(value);
     };
@@ -155,12 +149,15 @@ export function setupJournal(items, date, entry) {
     stars.append(star);
   }
   stars.onpointerleave = () => showRating();
-  showDate();
-  refreshChoices();
-  showRating();
+  function refresh() {
+    showDate();
+    refreshChoices();
+    showRating();
+  }
+  refresh();
   function itemsDeleted(removed) {
     for (const item of removed) archived.set(item.id, item.name);
     refreshChoices();
   }
-  return { refreshChoices, itemsDeleted };
+  return { refresh, refreshChoices, itemsDeleted };
 }
