@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>משימות ויומן יומי</title>
+  <title data-text="pageTitle"></title>
   <link rel="icon" href="/static/check.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/css/base.css">
   <link rel="stylesheet" href="/static/css/tasks.css">
@@ -14,66 +14,67 @@
 <body>
   <div id="error" role="alert" hidden>
     <span></span>
-    <button type="button">ניסיון חוזר</button>
+    <button type="button" data-text="retry"></button>
   </div>
   <main hidden>
     <section id="tasks" aria-labelledby="list-title">
       <header class="list-header">
-        <h1 id="list-title">משימות ופעילויות</h1>
+        <h1 id="list-title" data-text="tasks"></h1>
         <div class="list-actions">
-          <a class="jump" href="#journal" aria-label="ליומן היומי"><span data-icon="calendar"></span><span>ליומן</span></a>
-          <button id="add" class="add" type="button" aria-label="הוספה"><span data-icon="plus"></span><span>הוספה</span></button>
+          <a class="jump" href="#journal" data-aria-label="toJournal"><span data-icon="calendar"></span><span data-text="journalLink"></span></a>
+          <button id="language" type="button"><span data-icon="globe"></span><span></span></button>
+          <button id="add" class="add" type="button" data-aria-label="add"><span data-icon="plus"></span><span data-text="add"></span></button>
         </div>
       </header>
       <div id="empty" hidden>
         <img src="/static/notebook.svg" alt="" width="164" height="120">
-        <h2>מה המשימה הראשונה שלך?</h2>
+        <h2 data-text="firstTask"></h2>
       </div>
       <div id="composer-home">
         <form id="composer" hidden>
           <div class="new-name">
-            <input name="task" aria-label="שם המשימה" maxlength="120" placeholder="שם המשימה או הפעילות" dir="auto" required>
+            <input name="task" data-aria-label="taskName" maxlength="120" data-placeholder="taskPlaceholder" dir="auto" required>
           </div>
           <div class="group-choice">
-            <select name="group" aria-label="תחום"></select>
+            <select name="group" data-aria-label="category"></select>
             <button type="button" class="rename icon-button" id="rename-category" hidden><span data-icon="art"></span></button>
             <button type="button" class="delete" id="remove-category" hidden><span data-icon="trash"></span></button>
-            <input name="custom" aria-label="שם התחום" placeholder="שם התחום" maxlength="50" dir="auto" hidden>
+            <input name="custom" data-aria-label="categoryName" data-placeholder="categoryName" maxlength="50" dir="auto" hidden>
           </div>
-          <button class="submit" type="submit">הוספה</button>
-          <button class="icon-button cancel" type="button" aria-label="ביטול" title="ביטול"><span data-icon="close"></span></button>
+          <button class="submit" type="submit" data-text="add"></button>
+          <button class="icon-button cancel" type="button" data-aria-label="cancel" data-title="cancel"><span data-icon="close"></span></button>
         </form>
       </div>
       <div id="groups"></div>
       <details id="finished" hidden>
-        <summary><span data-icon="left"></span>הושלמו <span class="count"></span></summary>
+        <summary><span data-icon="left"></span><span data-text="finished"></span> <span class="count"></span></summary>
         <div class="rows"></div>
       </details>
     </section>
     <section id="journal" aria-labelledby="journal-title">
       <header>
-        <h2 id="journal-title"><span data-icon="calendar"></span>יומן יומי</h2>
-        <a class="jump" href="#tasks">למשימות<span data-icon="up"></span></a>
+        <h2 id="journal-title"><span data-icon="calendar"></span><span data-text="journal"></span></h2>
+        <a class="jump" href="#tasks"><span data-text="toTasks"></span><span data-icon="up"></span></a>
       </header>
       <div class="date-controls">
-        <button type="button" class="icon-button" id="previous" aria-label="ליום הקודם" title="ליום הקודם"><span data-icon="right"></span></button>
+        <button type="button" class="icon-button" id="previous" data-aria-label="previous" data-title="previous"><span data-icon="right"></span></button>
         <div>
           <time aria-live="polite"></time>
-          <button type="button" id="today">היום</button>
+          <button type="button" id="today" data-text="today"></button>
         </div>
-        <button type="button" class="icon-button" id="next" aria-label="ליום הבא" title="ליום הבא"><span data-icon="left"></span></button>
+        <button type="button" class="icon-button" id="next" data-aria-label="next" data-title="next"><span data-icon="left"></span></button>
       </div>
       <div id="day-error" role="alert" hidden>
-        לא ניתן לטעון את היום שנבחר.
-        <button type="button">ניסיון חוזר</button>
+        <span data-text="dayError"></span>
+        <button type="button" data-text="retry"></button>
       </div>
       <div class="activities">
-        <h3 id="activities-title">מה הספקתי</h3>
-        <p id="journal-empty">המשימות שתוסיף לרשימה יופיעו כאן לסימון.</p>
+        <h3 id="activities-title" data-text="activities"></h3>
+        <p id="journal-empty" data-text="emptyJournal"></p>
         <div id="choices" role="group" aria-labelledby="activities-title"></div>
       </div>
       <div class="rating">
-        <h3 id="rating-title">הספק ביחס לציפיות</h3>
+        <h3 id="rating-title" data-text="rating"></h3>
         <div id="stars" role="group" aria-labelledby="rating-title"></div>
         <p id="rating-description" aria-live="polite"></p>
       </div>
@@ -85,21 +86,21 @@
       <div class="editor-field"></div>
       <p role="alert" hidden></p>
       <div class="editor-actions">
-        <button type="button" class="cancel">ביטול</button>
-        <button type="submit" class="submit">שמירה</button>
+        <button type="button" class="cancel" data-text="cancel"></button>
+        <button type="submit" class="submit" data-text="save"></button>
       </div>
     </form>
   </dialog>
   <dialog id="confirm-delete" aria-labelledby="delete-title" aria-describedby="delete-description">
-    <h2 id="delete-title"><span></span> ״<bdi></bdi>״?</h2>
+    <h2 id="delete-title"><span></span> “<bdi></bdi>”?</h2>
     <p id="delete-description"></p>
     <p id="delete-error" role="alert" hidden></p>
     <form method="dialog">
-      <button type="submit" value="cancel" autofocus>ביטול</button>
-      <button type="submit" value="delete">מחיקה</button>
+      <button type="submit" value="cancel" autofocus data-text="cancel"></button>
+      <button type="submit" value="delete" data-text="delete"></button>
     </form>
   </dialog>
-  <p id="loading" role="status">בטעינה…</p>
+  <p id="loading" role="status" data-text="loading"></p>
   <noscript>כדי להשתמש ברשימה יש להפעיל JavaScript בדפדפן.</noscript>
 </body>
 </html>

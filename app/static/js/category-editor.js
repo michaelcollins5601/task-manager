@@ -1,3 +1,4 @@
+import { categoryLabel, t } from "./i18n.js";
 import { renameCategory } from "./api.js";
 
 const dialog = document.querySelector("#category-editor");
@@ -20,7 +21,7 @@ function edit(title, field, submit, afterSave, custom = null) {
     try {
       if (submit) await submit(value);
     } catch (reason) {
-      error.textContent = reason.constructor === Error ? reason.message : "אין חיבור לשרת המקומי.";
+      error.textContent = reason.constructor === Error ? reason.message : t("noConnection");
       error.hidden = false;
       return;
     } finally {
@@ -37,31 +38,40 @@ function edit(title, field, submit, afterSave, custom = null) {
 
 form.querySelector(".cancel").onclick = () => dialog.close();
 
-export function editCategory(name, onRename) {
+export function editCategory(name, categories, onRename) {
   const input = document.createElement("input");
   input.required = true;
   input.maxLength = 50;
-  input.value = name;
+  const label = categoryLabel(name, categories);
+  input.value = label;
   input.dir = "auto";
-  edit("שינוי שם קטגוריה", input, value => renameCategory(name, value), onRename);
+  edit(t("rename"), input, value => {
+    if (value === label) return;
+    if ([...categories].some(other => other !== name && categoryLabel(other, categories) === value)) {
+      throw new Error(t("duplicate"));
+    }
+    return renameCategory(name, value);
+  }, value => {
+    if (value !== label) onRename(value);
+  });
   input.select();
 }
 
 export function chooseCategory(item, categories, onMove) {
   const select = document.createElement("select");
-  for (const name of categories) select.add(new Option(name, name));
-  select.add(new Option("קטגוריה חדשה…", ""));
+  for (const name of categories) select.add(new Option(categoryLabel(name, categories), name));
+  select.add(new Option(t("newCategory"), ""));
   select.value = item.group_name;
   const custom = document.createElement("input");
   custom.hidden = true;
   custom.dir = "auto";
   custom.maxLength = 50;
-  custom.placeholder = "שם הקטגוריה";
+  custom.placeholder = t("categoryName");
   custom.setAttribute("aria-label", custom.placeholder);
   select.onchange = () => {
     custom.hidden = Boolean(select.value);
     custom.required = !custom.hidden;
     if (!custom.hidden) custom.focus();
   };
-  edit("העברת ״" + item.name + "״ לקטגוריה", select, null, onMove, custom);
+  edit(t("moveTo").replace("{task}", () => item.name), select, null, onMove, custom);
 }

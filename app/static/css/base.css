@@ -121,3 +121,26 @@ header { display: flex; align-items: center; justify-content: space-between; gap
   h1 { font-size: 1.5rem; }
   .list-actions .add span { display: none; }
 }
+
+#language {
+  min-height: 40px;
+  padding-inline: 9px;
+  font-size: .9375rem;
+  font-weight: 550;
+  color: var(--muted);
+}
+#language:hover { color: var(--green); background: var(--tint); }
+#language svg { width: 18px; height: 18px; }
+html[dir="ltr"] :is(.date-controls, .move, #finished:not([open]) summary) svg { transform: scaleX(-1); }
+@media (max-width: 600px), (min-width: 851px) and (max-width: 1060px) {
+  .list-header { flex-wrap: wrap; }
+  .list-actions { margin-inline-start: auto; }
+  #language svg { display: none; }
+  #language { padding-inline: 5px; }
+  .list-actions .add span { display: none; }
+  h1 { font-size: 1.625rem; }
+}
+@media (max-width: 400px) {
+  .list-actions { gap: 0; }
+  h1 { font-size: 1.5rem; }
+}

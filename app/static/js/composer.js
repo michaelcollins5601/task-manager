@@ -1,3 +1,4 @@
+import { categoryLabel, t } from "./i18n.js";
 export const groupIcons = new Map([
   ["אישי", "home"], ["עבודה", "work"], ["לימודים ותרגול", "book"],
   ["יצירה וספרות", "art"], ["ספורט וכושר", "sport"], ["נגינה", "music"],
@@ -16,19 +17,19 @@ export function setupComposer(items, categories, onCreate, onDeleteCategory, onR
   function showSelection() {
     custom.hidden = Boolean(group.value);
     custom.required = !custom.hidden;
-    // Hidden groups (empty or completed) have no header to delete them from.
+    // Empty and completed groups have no visible list header.
     trash.hidden = group.hidden || !group.value ||
       items.some(item => !item.finished && item.group_name === group.value);
     rename.hidden = trash.hidden;
-    rename.title = "שינוי שם הקטגוריה " + group.value;
+    rename.title = t("renameCategory") + categoryLabel(group.value, categories);
     rename.setAttribute("aria-label", rename.title);
-    trash.title = "מחיקת הקטגוריה " + group.value;
+    trash.title = t("deleteCategory") + categoryLabel(group.value, categories);
     trash.setAttribute("aria-label", trash.title);
   }
 
   function fillOptions(name) {
-    group.replaceChildren(...Array.from(categories, value => new Option(value, value)));
-    group.add(new Option("תחום חדש…", ""));
+    group.replaceChildren(...Array.from(categories, value => new Option(categoryLabel(value, categories), value)));
+    group.add(new Option(t("newCategory"), ""));
     group.value = name === "" || categories.has(name) ? name : group.options[0].value;
     showSelection();
   }
