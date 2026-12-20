@@ -13,6 +13,8 @@ export const messages = {
   categoryName: ["שם התחום", "Category name"],
   cancel: ["ביטול", "Cancel"],
   finished: ["הושלמו", "Completed"],
+  dailyNote: ["הערה יומית", "Daily note"],
+  dailyPrompt: ["מה כדאי לזכור מהיום?", "What would you like to remember?"],
   journal: ["יומן יומי", "Daily journal"],
   toTasks: ["למשימות", "Tasks"],
   previous: ["ליום הקודם", "Previous day"],

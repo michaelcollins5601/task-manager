@@ -34,6 +34,13 @@ export function remove(path) {
 }
 
 function enqueue(edit) {
+  // A new keystroke supersedes the last waiting snapshot for the same day.
+  // Never replace a request already in flight.
+  const last = pending.at(-1);
+  if (edit.path.startsWith("/api/days/") && last?.path === edit.path &&
+      (!busy || pending.length > 1)) {
+    pending.pop();
+  }
   pending.push(edit);
   if (!busy && error.hidden) flush();
 }

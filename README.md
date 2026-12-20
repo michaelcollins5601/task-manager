@@ -26,6 +26,7 @@ Open [the local app](http://127.0.0.1:8765/) in a modern browser. Keep the termi
 - Use the folder arrow on a task to move it to an existing or new category. The task keeps its note, completion state and journal history.
 - Add a task with the button at the top or the plus sign beside a group. Press Enter to save.
 - Click a name or note to edit it. Press Enter to save or Escape to cancel. Hover over a row to reveal an empty note.
+- Write an optional daily note below the rating. Changes save automatically for the selected date.
 - Select an activity in the journal to record it on the displayed date. Select it again to undo. Click the current star a second time to clear the rating.
 - The last activity you mark moves to the front of the same group. Each day keeps its own order. Unmarked activities follow the task list.
 - Use a row's circle to finish a task. Reopen it in the completed section. Its recorded days remain intact.

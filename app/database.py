@@ -16,6 +16,7 @@ def initialize(path: Path) -> None:
     path.touch(mode=0o600, exist_ok=True)
     with closing(sqlite3.connect(path)) as db, db:
         db.executescript(Path(__file__).with_name("schema.sql").read_text())
+        db.execute("BEGIN IMMEDIATE")
         # Seed once, including existing custom groups. Deleted defaults must
         # stay deleted even when the user removes every category.
         if db.execute("PRAGMA user_version").fetchone()[0] == 0:
@@ -26,6 +27,9 @@ def initialize(path: Path) -> None:
             )
             db.execute("INSERT OR IGNORE INTO categories (name) SELECT group_name FROM items")
             db.execute("PRAGMA user_version = 1")
+        if db.execute("PRAGMA user_version").fetchone()[0] < 2:
+            db.execute("ALTER TABLE days ADD COLUMN note TEXT NOT NULL DEFAULT ''")
+            db.execute("PRAGMA user_version = 2")
 
 
 def connection(request: Request) -> Iterator[sqlite3.Connection]:

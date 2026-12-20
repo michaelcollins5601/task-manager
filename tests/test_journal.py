@@ -77,3 +77,16 @@ class JournalTests(AppTest):
             self.assertEqual(response.status_code, 422)
         self.assertEqual(self.client.get("/api/days/2029-02-29").status_code, 422)
         self.assertEqual(self.client.get(TODAY).json(), EMPTY)
+
+    def test_notes_survive_reopening_and_are_isolated_by_day(self):
+        item = self.add_item()
+        data = {"rating": 3, "item_ids": [item], "note": "התקדמות\nNext step"}
+        self.assertEqual(self.client.put(TODAY, json=data).json(), data)
+        self.client.put(YESTERDAY, json=EMPTY | {"note": "Yesterday"})
+        with self.open_app() as reopened:
+            self.assertEqual(reopened.get(TODAY).json(), data)
+            reopened.put(TODAY, json=EMPTY)
+            self.assertEqual(reopened.get(TODAY).json()["note"], data["note"])
+            reopened.put(TODAY, json=EMPTY | {"note": ""})
+            self.assertEqual(reopened.get(TODAY).json(), EMPTY)
+            self.assertEqual(reopened.get(YESTERDAY).json()["note"], "Yesterday")

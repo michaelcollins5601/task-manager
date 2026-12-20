@@ -15,6 +15,7 @@ class Entry(BaseModel):
 
     rating: StrictInt | None = Field(ge=1, le=5)
     item_ids: list[UUID]
+    note: str = Field(default="", max_length=4000)
 
 
 class RecordedDay(Entry):
@@ -25,11 +26,11 @@ class RecordedDay(Entry):
 def read_day(day: date, db: Database) -> RecordedDay:
     rows = db.execute(
         """
-        SELECT rating, item_id, NULL AS name, 0 AS archived, day_items.rowid AS position
+        SELECT rating, note, item_id, NULL AS name, 0 AS archived, day_items.rowid AS position
         FROM days LEFT JOIN day_items USING (day)
         WHERE day = ?
         UNION ALL
-        SELECT rating, item_id, name, 1, journal_history.rowid
+        SELECT rating, note, item_id, name, 1, journal_history.rowid
         FROM days JOIN journal_history USING (day)
         WHERE day = ?
         ORDER BY archived, position
@@ -37,13 +38,14 @@ def read_day(day: date, db: Database) -> RecordedDay:
         (day.isoformat(), day.isoformat()),
     ).fetchall()
     return RecordedDay(
+        note=rows[0]["note"] if rows else "",
         rating=rows[0]["rating"] if rows else None,
         item_ids=[row["item_id"] for row in rows if row["item_id"]],
         archived={row["item_id"]: row["name"] for row in rows if row["name"]},
     )
 
 
-@router.put("/{day}")
+@router.put("/{day}", response_model_exclude_defaults=True)
 def save_day(day: date, entry: Entry, db: Database) -> Entry:
     key = day.isoformat()
     try:
@@ -55,6 +57,9 @@ def save_day(day: date, entry: Entry, db: Database) -> Entry:
                 """,
                 (key, entry.rating),
             )
+            if "note" in entry.model_fields_set:
+                db.execute("UPDATE days SET note = ? WHERE day = ?", (entry.note, key))
+            note = db.execute("SELECT note FROM days WHERE day = ?", (key,)).fetchone()["note"]
             # Recorded labels remain independent of edits to live activities.
             archived = [
                 UUID(row["item_id"])
@@ -69,4 +74,4 @@ def save_day(day: date, entry: Entry, db: Database) -> Entry:
             )
     except sqlite3.IntegrityError as exc:
         raise HTTPException(status_code=422, detail="Unknown item") from exc
-    return Entry(rating=entry.rating, item_ids=live + archived)
+    return Entry(rating=entry.rating, item_ids=live + archived, note=note)
