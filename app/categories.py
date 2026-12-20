@@ -15,7 +15,8 @@ class CategoryDeletion(BaseModel):
 
 @router.get("")
 def list_categories(db: Database) -> list[str]:
-    return [row["name"] for row in db.execute("SELECT name FROM categories ORDER BY rowid")]
+    rows = db.execute("SELECT name FROM categories ORDER BY position IS NULL, position, rowid")
+    return [row["name"] for row in rows]
 
 
 @router.delete("", status_code=204)
