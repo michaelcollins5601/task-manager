@@ -21,6 +21,7 @@ Open [the local app](http://127.0.0.1:8765/) in a modern browser. Keep the termi
 
 ## Daily use
 
+- Use the monitor, sun or moon beside the language button to choose the system appearance (default), light or dark mode. The browser remembers your choice.
 - Switch languages with **English** or **עברית** at the top. The browser remembers the choice. Built-in categories have localized labels. Custom names and notes keep their original text.
 - Use the pencil by a category heading to rename it. For an empty or completed category, select it in the add form to find the pencil.
 - Drag the dotted handle to reorder a category or a task. Drop a task on another group to move it. With a handle focused, use the up and down arrows to reorder within the list or group.
@@ -45,7 +46,7 @@ Set `TASK_MANAGER_DB` to an alternate file path to experiment without touching t
 
 ## Development
 
-The FastAPI entry point is `app/main.py`. The database connection and schema are in `database.py` and `schema.sql`. Routes are split between `items.py` and `journal.py`. The browser loads native JavaScript modules, CSS and locally bundled [Heebo](app/static/fonts/OFL.txt) fonts from `app/static/`. No frontend build step is required.
+The FastAPI entry point is `app/main.py`. The database connection and schema are in `database.py` and `schema.sql`. Routes are split across `items.py`, `categories.py`, `ordering.py` and `journal.py`. The browser loads native JavaScript modules, CSS and locally bundled [Heebo](app/static/fonts/OFL.txt) fonts from `app/static/`. No frontend build step is required.
 
 Run the API tests using temporary databases.
 

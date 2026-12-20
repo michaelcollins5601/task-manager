@@ -5,9 +5,9 @@
   font-weight: 650;
   flex: none;
 }
-.add:hover { background: #d8f3e6; }
-.submit { color: white; background: var(--green); }
-.submit:hover { background: #005640; }
+.add:hover { background: var(--hover); }
+.submit { color: var(--page); background: var(--green); }
+.submit:hover { background: light-dark(#005640, #a4f1d3); }
 #composer {
   display: flex;
   flex-wrap: wrap;
@@ -38,7 +38,7 @@
   margin-inline: -5px;
   min-height: 44px;
 }
-.toggle { width: 40px; height: 40px; color: #75847f; }
+.toggle { width: 40px; height: 40px; color: light-dark(#75847f, #93a69e); }
 .toggle svg { width: 22px; height: 22px; padding: 2px; border: 1.6px solid; border-radius: 50%; }
 .toggle path { opacity: 0; }
 .toggle:hover { color: var(--green); }
@@ -51,18 +51,19 @@
   overflow-wrap: anywhere;
 }
 button.field { border: 1px solid transparent; }
-button.field:hover, .toggle:hover { background: #f2f7f5; }
+button.field:hover, .toggle:hover { background: light-dark(#f2f7f5, #24322e); }
 .name { font-weight: 600; }
 .note { font-size: 1rem; color: var(--muted); }
 button.blank { display: flex; justify-content: start; font-size: .9375rem; }
 button.blank svg { width: 17px; height: 17px; }
 .delete { width: 40px; height: 40px; color: var(--muted); }
 .delete svg { width: 19px; height: 19px; }
-.delete:hover, .delete:focus-visible { color: #a12d22; background: #fff0eb; }
+.delete:hover, .delete:focus-visible { color: var(--danger); background: var(--warning); }
 @media (hover: hover) {
   .row:not(:hover, :focus-within) :is(button.blank, .delete, .move) { opacity: 0; }
 }
 dialog {
+  background: var(--surface);
   width: min(390px, 92vw);
   padding: 24px;
   border: 0;
@@ -70,13 +71,13 @@ dialog {
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-dialog::backdrop { background: rgb(18 37 31 / 35%); }
+dialog::backdrop { background: light-dark(rgb(18 37 31 / 35%), rgb(0 0 0 / 60%)); }
 #confirm-delete p { margin-block: 12px 24px; color: var(--muted); }
 #confirm-delete form { display: flex; justify-content: end; gap: 12px; }
-#confirm-delete button { padding: 9px 18px; font-weight: 600; background: #edf2ef; }
-#confirm-delete button:hover { background: #dce5e1; }
-#confirm-delete [value="delete"] { color: white; background: #ab3126; }
-#confirm-delete [value="delete"]:hover { background: #89251c; }
+#confirm-delete button { padding: 9px 18px; font-weight: 600; background: var(--secondary); }
+#confirm-delete button:hover { background: var(--line); }
+#confirm-delete [value="delete"] { color: white; background: light-dark(#ab3126, #bf3f33); }
+#confirm-delete [value="delete"]:hover { background: light-dark(#89251c, #a33128); }
 #finished { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 12px; }
 summary {
   display: flex;
@@ -108,7 +109,7 @@ summary::-webkit-details-marker { display: none; }
 
 .group-actions { display: flex; align-items: center; gap: 4px; }
 .group-choice > .delete { flex: 0 0 40px; }
-#confirm-delete #delete-error { color: #a12d22; }
+#confirm-delete #delete-error { color: var(--danger); }
 @media (hover: hover) {
   #groups header:not(:hover, :focus-within) :is(.delete, .rename) { opacity: 0; }
 }
@@ -118,13 +119,13 @@ summary::-webkit-details-marker { display: none; }
 #groups .rename.icon-button, .rename { color: var(--muted); margin: 0; }
 #groups .rename.icon-button svg, .rename svg { width: 18px; height: 18px; }
 #category-editor form { display: grid; gap: 18px; }
-#category-editor [role="alert"] { color: #a12d22; }
+#category-editor [role="alert"] { color: var(--danger); }
 .move { color: var(--muted); }
 .move svg { width: 21px; height: 21px; }
 .editor-field { display: grid; gap: 10px; min-width: 0; }
 .editor-field > * { width: 100%; }
 .editor-actions { display: flex; justify-content: end; gap: 12px; }
-.editor-actions .cancel { padding: 8px 16px; background: #edf2ef; }
+.editor-actions .cancel { padding: 8px 16px; background: var(--secondary); }
 .editor-actions .cancel:hover { background: var(--line); }
 
 html[dir="ltr"] .field, html[dir="ltr"] #composer input:placeholder-shown { text-align: left; }
