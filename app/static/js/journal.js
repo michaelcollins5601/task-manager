@@ -85,7 +85,12 @@ export function setupJournal(items, date, entry) {
       if (label) label.textContent = edited.name;
       return;
     }
-    choices.replaceChildren();
+    const chips = new Map();
+    function displayInOrder() {
+      // Map insertion order keeps the original list order for unmarked items.
+      const order = new Set([...selected, ...chips.keys()]);
+      choices.replaceChildren(...Array.from(order, id => chips.get(id)).filter(Boolean));
+    }
     for (const item of items) {
       if (item.finished && !selected.has(item.id)) continue;
       const chip = document.createElement("button");
@@ -100,11 +105,14 @@ export function setupJournal(items, date, entry) {
       chip.onclick = () => {
         if (loading) return;
         if (selected.has(item.id)) selected.delete(item.id);
-        else selected.add(item.id);
+        else selected = new Set([item.id, ...selected]);
         chip.setAttribute("aria-pressed", selected.has(item.id));
+        const focused = document.activeElement === chip;
+        displayInOrder();
+        if (focused) chip.focus({ preventScroll: true });
         persist();
       };
-      choices.append(chip);
+      chips.set(item.id, chip);
     }
     for (const id of selected) {
       if (!archived.has(id)) continue;
@@ -114,8 +122,9 @@ export function setupJournal(items, date, entry) {
       const label = document.createElement("bdi");
       label.textContent = archived.get(id);
       record.append(icon("check"), label);
-      choices.append(record);
+      chips.set(id, record);
     }
+    displayInOrder();
     document.querySelector("#journal-empty").hidden = !!choices.childElementCount;
   }
 

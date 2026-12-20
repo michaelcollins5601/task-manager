@@ -24,6 +24,7 @@ Open [the local app](http://127.0.0.1:8765/) in a modern browser. Keep the termi
 - Add a task with the button at the top or the plus sign beside a group. Press Enter to save.
 - Click a name or note to edit it. Press Enter to save or Escape to cancel. Hover over a row to reveal an empty note.
 - Select an activity in the journal to record it on the displayed date. Select it again to undo. Click the current star a second time to clear the rating.
+- The last activity you mark moves to the front of the same group. Each day keeps its own order. Unmarked activities follow the task list.
 - Use a row's circle to finish a task. Reopen it in the completed section. Its recorded days remain intact.
 - Hover over a row or focus it with the keyboard to reveal the trash button. On touchscreens it is always visible. Confirming deletion permanently removes the task and its note. Previously recorded days keep a read-only copy of the activity name.
 - The trash button beside a category heading removes the category and all its tasks, including completed ones, after confirmation. For categories with no active tasks, select the category in the add form and use the trash button beside the selection.
