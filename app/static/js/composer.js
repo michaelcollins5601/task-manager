@@ -3,13 +3,14 @@ export const groupIcons = new Map([
   ["יצירה וספרות", "art"], ["ספורט וכושר", "sport"], ["נגינה", "music"],
 ]);
 
-export function setupComposer(items, categories, onCreate, onDeleteCategory) {
+export function setupComposer(items, categories, onCreate, onDeleteCategory, onRename) {
   const add = document.querySelector("#add");
   const home = document.querySelector("#composer-home");
   const form = document.querySelector("#composer");
   const { task, group, custom } = form.elements;
   const cancel = form.querySelector(".cancel");
   const trash = form.querySelector("#remove-category");
+  const rename = form.querySelector("#rename-category");
   let opener = add;
 
   function showSelection() {
@@ -18,6 +19,9 @@ export function setupComposer(items, categories, onCreate, onDeleteCategory) {
     // Hidden groups (empty or completed) have no header to delete them from.
     trash.hidden = group.hidden || !group.value ||
       items.some(item => !item.finished && item.group_name === group.value);
+    rename.hidden = trash.hidden;
+    rename.title = "שינוי שם הקטגוריה " + group.value;
+    rename.setAttribute("aria-label", rename.title);
     trash.title = "מחיקת הקטגוריה " + group.value;
     trash.setAttribute("aria-label", trash.title);
   }
@@ -47,6 +51,7 @@ export function setupComposer(items, categories, onCreate, onDeleteCategory) {
     form.reset();
   }
 
+  rename.onclick = () => onRename(group.value);
   trash.onclick = () => onDeleteCategory(group.value);
   group.onchange = () => {
     showSelection();
@@ -81,5 +86,9 @@ export function setupComposer(items, categories, onCreate, onDeleteCategory) {
     opener = add;
   }
 
-  return { showForm, keepDraft };
+  function renamed(oldName, newName) {
+    if (!form.hidden && group.value === oldName) fillOptions(newName);
+  }
+
+  return { showForm, keepDraft, renamed };
 }

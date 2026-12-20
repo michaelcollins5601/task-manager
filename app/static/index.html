@@ -36,6 +36,7 @@
           </div>
           <div class="group-choice">
             <select name="group" aria-label="תחום"></select>
+            <button type="button" class="rename icon-button" id="rename-category" hidden><span data-icon="art"></span></button>
             <button type="button" class="delete" id="remove-category" hidden><span data-icon="trash"></span></button>
             <input name="custom" aria-label="שם התחום" placeholder="שם התחום" maxlength="50" dir="auto" hidden>
           </div>
@@ -78,6 +79,17 @@
       </div>
     </section>
   </main>
+  <dialog id="category-editor" aria-labelledby="edit-title">
+    <form>
+      <h2 id="edit-title"></h2>
+      <div class="editor-field"></div>
+      <p role="alert" hidden></p>
+      <div class="editor-actions">
+        <button type="button" class="cancel">ביטול</button>
+        <button type="submit" class="submit">שמירה</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="confirm-delete" aria-labelledby="delete-title" aria-describedby="delete-description">
     <h2 id="delete-title"><span></span> ״<bdi></bdi>״?</h2>
     <p id="delete-description"></p>
