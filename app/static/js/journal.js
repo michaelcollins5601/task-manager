@@ -75,12 +75,19 @@ export function setupJournal(items, date, entry) {
   today.onclick = () => openDay(new Date());
   window.addEventListener("focus", showDate);
 
-  function refreshChoices() {
+  function refreshChoices(edited) {
+    // Editing text on blur must not replace the chip being clicked.
+    if (edited) {
+      const label = choices.querySelector(`[data-id="${edited.id}"] bdi`);
+      if (label) label.textContent = edited.name;
+      return;
+    }
     choices.replaceChildren();
     for (const item of items) {
       if (item.finished && !selected.has(item.id)) continue;
       const chip = document.createElement("button");
       chip.type = "button";
+      chip.dataset.id = item.id;
       chip.className = "chip";
       chip.title = item.group_name;
       chip.setAttribute("aria-pressed", selected.has(item.id));

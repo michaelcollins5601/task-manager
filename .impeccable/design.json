@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T15:57:43Z",
+  "title": "Personal task manager design system",
+  "extensions": {
+    "colorMeta": {
+      "green": {
+        "role": "primary",
+        "displayName": "Teal",
+        "canonical": "#00684e",
+        "tonalRamp": [
+          "oklch(15% 0.0213 168.2)",
+          "oklch(26% 0.0446 168.2)",
+          "oklch(38% 0.0684 168.2)",
+          "oklch(49% 0.0882 168.2)",
+          "oklch(61% 0.0928 168.2)",
+          "oklch(72% 0.0817 168.2)",
+          "oklch(84% 0.0501 168.2)",
+          "oklch(95% 0.0167 168.2)"
+        ]
+      },
+      "tint": {
+        "role": "primary",
+        "displayName": "Mint",
+        "canonical": "#ebf8f2",
+        "tonalRamp": [
+          "oklch(15% 0.0036 166.7)",
+          "oklch(26% 0.0076 166.7)",
+          "oklch(38% 0.0120 166.7)",
+          "oklch(49% 0.0158 166.7)",
+          "oklch(61% 0.0158 166.7)",
+          "oklch(72% 0.0139 166.7)",
+          "oklch(84% 0.0085 166.7)",
+          "oklch(95% 0.0028 166.7)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selected mint",
+        "canonical": "#c3f2dc",
+        "tonalRamp": [
+          "oklch(15% 0.0131 165.0)",
+          "oklch(26% 0.0273 165.0)",
+          "oklch(38% 0.0432 165.0)",
+          "oklch(49% 0.0568 165.0)",
+          "oklch(61% 0.0568 165.0)",
+          "oklch(72% 0.0500 165.0)",
+          "oklch(84% 0.0307 165.0)",
+          "oklch(95% 0.0102 165.0)"
+        ]
+      },
+      "selected-ink": {
+        "role": "primary",
+        "displayName": "Selected teal",
+        "canonical": "#005d45",
+        "tonalRamp": [
+          "oklch(15% 0.0198 167.8)",
+          "oklch(26% 0.0414 167.8)",
+          "oklch(38% 0.0655 167.8)",
+          "oklch(49% 0.0862 167.8)",
+          "oklch(61% 0.0862 167.8)",
+          "oklch(72% 0.0759 167.8)",
+          "oklch(84% 0.0465 167.8)",
+          "oklch(95% 0.0155 167.8)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#19211f",
+        "tonalRamp": [
+          "oklch(15% 0.0028 178.3)",
+          "oklch(26% 0.0058 178.3)",
+          "oklch(38% 0.0092 178.3)",
+          "oklch(49% 0.0122 178.3)",
+          "oklch(61% 0.0122 178.3)",
+          "oklch(72% 0.0107 178.3)",
+          "oklch(84% 0.0066 178.3)",
+          "oklch(95% 0.0022 178.3)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "List gray",
+        "canonical": "#606966",
+        "tonalRamp": [
+          "oklch(15% 0.0028 173.9)",
+          "oklch(26% 0.0058 173.9)",
+          "oklch(38% 0.0091 173.9)",
+          "oklch(49% 0.0120 173.9)",
+          "oklch(61% 0.0120 173.9)",
+          "oklch(72% 0.0105 173.9)",
+          "oklch(84% 0.0065 173.9)",
+          "oklch(95% 0.0022 173.9)"
+        ]
+      },
+      "journal-muted": {
+        "role": "neutral",
+        "displayName": "Journal gray",
+        "canonical": "#50665e",
+        "tonalRamp": [
+          "oklch(15% 0.0067 170.9)",
+          "oklch(26% 0.0141 170.9)",
+          "oklch(38% 0.0223 170.9)",
+          "oklch(49% 0.0293 170.9)",
+          "oklch(61% 0.0293 170.9)",
+          "oklch(72% 0.0258 170.9)",
+          "oklch(84% 0.0158 170.9)",
+          "oklch(95% 0.0053 170.9)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "canonical": "#dce5e1",
+        "tonalRamp": [
+          "oklch(15% 0.0025 167.8)",
+          "oklch(26% 0.0053 167.8)",
+          "oklch(38% 0.0084 167.8)",
+          "oklch(49% 0.0110 167.8)",
+          "oklch(61% 0.0110 167.8)",
+          "oklch(72% 0.0097 167.8)",
+          "oklch(84% 0.0060 167.8)",
+          "oklch(95% 0.0020 167.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "list-title": {
+        "displayName": "List Title",
+        "purpose": "Name the task list."
+      },
+      "journal-title": {
+        "displayName": "Journal Title",
+        "purpose": "Identify the daily journal."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Label groups and journal sections."
+      },
+      "task": {
+        "displayName": "Task",
+        "purpose": "Emphasize editable task names."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Label selectable activities."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Set notes and form text."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "chip",
+        "value": "160ms ease-out",
+        "purpose": "Fade the activity border and background together."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-journal-max",
+        "value": "1030px"
+      },
+      {
+        "name": "sticky-journal-min",
+        "value": "851px"
+      },
+      {
+        "name": "single-column-max",
+        "value": "850px"
+      },
+      {
+        "name": "phone-max",
+        "value": "520px"
+      },
+      {
+        "name": "icon-add-max",
+        "value": "375px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Add task",
+      "kind": "button",
+      "refersTo": "add",
+      "description": "Open the inline form.",
+      "html": "<div lang=\"he\" dir=\"rtl\"><button class=\"ds-add\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 4v16M4 12h16\"/></svg>הוספה</button></div>",
+      "css": "button{box-sizing:border-box;font:1rem/1.5 Heebo,Arial,sans-serif;color:var(--ink,#19211f);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:9px;background:none;cursor:pointer;}button:focus-visible{outline:2px solid var(--green,#00684e);outline-offset:2px}button:active:not(:disabled){filter:brightness(.88)}button:disabled{opacity:.55;cursor:wait}svg{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.ds-add{background:var(--tint,#ebf8f2);color:var(--green,#00684e);font-weight:650;padding:8px 14px}.ds-add:hover{background:#d8f3e6}"
+    },
+    {
+      "name": "Submit task",
+      "kind": "button",
+      "refersTo": "submit",
+      "description": "Save the new task.",
+      "html": "<div lang=\"he\" dir=\"rtl\"><button class=\"ds-submit\">הוספה</button></div>",
+      "css": "button{box-sizing:border-box;font:1rem/1.5 Heebo,Arial,sans-serif;color:var(--ink,#19211f);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:9px;background:none;cursor:pointer;}button:focus-visible{outline:2px solid var(--green,#00684e);outline-offset:2px}button:active:not(:disabled){filter:brightness(.88)}button:disabled{opacity:.55;cursor:wait}.ds-submit{background:var(--green,#00684e);color:white;font-weight:650;padding:8px 14px}.ds-submit:hover{background:#005640}"
+    },
+    {
+      "name": "Name field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Accept a name in either text direction.",
+      "html": "<div lang=\"he\" dir=\"rtl\"><input class=\"ds-field\" dir=\"auto\" aria-label=\"שם המשימה\" placeholder=\"שם המשימה או הפעילות\"></div>",
+      "css": "input{box-sizing:border-box;font:1rem/1.5 Heebo,Arial,sans-serif;color:var(--ink,#19211f);}input:focus-visible{outline:2px solid var(--green,#00684e);outline-offset:2px}.ds-field{max-width:100%;padding:8px 12px;border:1px solid #bbc9c3;border-radius:9px;background:white;caret-color:var(--green,#00684e)}.ds-field:placeholder-shown{text-align:right}.ds-field::placeholder{color:var(--muted,#606966)}"
+    },
+    {
+      "name": "Task row",
+      "kind": "custom",
+      "refersTo": "task-name",
+      "description": "Separate completion from editing the name and note.",
+      "html": "<div lang=\"he\" dir=\"rtl\"><div class=\"ds-row\"><button class=\"ds-toggle\" aria-label=\"סימון כהושלמה\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m4 12 5 5L20 6\"/></svg></button><button class=\"ds-name\">קריאה</button><button class=\"ds-note\">פרק אחד</button></div></div>",
+      "css": "button{box-sizing:border-box;font:1rem/1.5 Heebo,Arial,sans-serif;color:var(--ink,#19211f);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:9px;background:none;cursor:pointer;}button:focus-visible{outline:2px solid var(--green,#00684e);outline-offset:2px}button:active:not(:disabled){filter:brightness(.88)}button:disabled{opacity:.55;cursor:wait}svg{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.ds-row{display:grid;align-items:center;grid-template-columns:40px minmax(0,4fr) minmax(0,5fr);min-height:44px}.ds-toggle{width:40px;height:40px;color:#75847f}.ds-toggle svg{box-sizing:border-box;width:22px;height:22px;padding:2px;border:1.6px solid;border-radius:50%}.ds-toggle path{opacity:0}.ds-toggle:hover{color:var(--green,#00684e)}.ds-toggle:hover path{opacity:1}button:hover{background:#f2f7f5}.ds-name,.ds-note{justify-content:start;padding:6px 7px;border:1px solid transparent;overflow-wrap:anywhere}.ds-name{font-size:1.125rem;font-weight:600}.ds-note{color:var(--muted,#606966)}"
+    },
+    {
+      "name": "Day navigation",
+      "kind": "nav",
+      "refersTo": "date-arrow",
+      "description": "Move back on the right and forward on the left.",
+      "html": "<div lang=\"he\" dir=\"rtl\"><div class=\"ds-date\"><button aria-label=\"ליום הקודם\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button><div><time>יום ראשון, 1 במרץ</time><button class=\"ds-today\">היום</button></div><button aria-label=\"ליום הבא\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m15 5-7 7 7 7\"/></svg></button></div></div>",
+      "css": "button{box-sizing:border-box;font:1rem/1.5 Heebo,Arial,sans-serif;color:var(--ink,#19211f);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:9px;background:none;cursor:pointer;}button:focus-visible{outline:2px solid var(--green,#00684e);outline-offset:2px}button:active:not(:disabled){filter:brightness(.88)}button:disabled{opacity:.55;cursor:wait}svg{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.ds-date{display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:center;background:var(--tint,#ebf8f2)}time{display:block;font:650 1.25rem/1.5 Heebo,Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink,#19211f)}.ds-date>button{width:40px;height:40px}.ds-today{padding:3px 10px;color:var(--green,#00684e);font-weight:650}button:hover{background:#d4f0e4}"
+    },
+    {
+      "name": "Activity chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Mark an activity for the displayed date.",
+      "html": "<div lang=\"he\" dir=\"rtl\"><div class=\"ds-choices\"><button class=\"ds-chip\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m4 12 5 5L20 6\"/></svg><bdi>הליכה</bdi></button><button class=\"ds-chip\" aria-pressed=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m4 12 5 5L20 6\"/></svg><bdi>קריאה</bdi></button></div></div>",
+      "css": "button{box-sizing:border-box;font:1rem/1.5 Heebo,Arial,sans-serif;color:var(--ink,#19211f);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:9px;background:none;cursor:pointer;}button:focus-visible{outline:2px solid var(--green,#00684e);outline-offset:2px}button:active:not(:disabled){filter:brightness(.88)}button:disabled{opacity:.55;cursor:wait}svg{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.ds-choices{display:flex;flex-wrap:wrap;gap:10px;background:var(--tint,#ebf8f2)}.ds-chip{background:white;border:1px solid #cadad2;font:500 1.0625rem/1.35 Heebo,Arial,sans-serif;min-height:42px;max-width:100%;padding:8px 20px;border-radius:13px;transition:background-color .16s ease-out,border-color .16s ease-out}.ds-chip svg{display:none;width:18px;height:18px;stroke-width:2.6}.ds-chip:hover{border-color:var(--green,#00684e)}.ds-chip[aria-pressed=true]{border-color:#a7dfc6;color:#005d45;background:#c3f2dc;padding-inline:8px}.ds-chip[aria-pressed=true] svg{display:block}bdi{min-width:0;overflow-wrap:anywhere}"
+    },
+    {
+      "name": "Daily rating",
+      "kind": "custom",
+      "refersTo": "star",
+      "description": "Fill stars from the right and describe the score.",
+      "html": "<div lang=\"he\" dir=\"rtl\"><div class=\"ds-stars\"><button class=\"ds-filled\" aria-label=\"1 מתוך 5\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1Z\"/></svg></button><button class=\"ds-filled\" aria-label=\"2 מתוך 5\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1Z\"/></svg></button><button class=\"ds-filled\" aria-label=\"3 מתוך 5\" aria-pressed=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1Z\"/></svg></button><button class=\"ds-empty\" aria-label=\"4 מתוך 5\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1Z\"/></svg></button><button class=\"ds-empty\" aria-label=\"5 מתוך 5\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1Z\"/></svg></button></div><p>בהתאם לציפיות</p></div>",
+      "css": "button{box-sizing:border-box;font:1rem/1.5 Heebo,Arial,sans-serif;color:var(--ink,#19211f);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;border:0;border-radius:9px;background:none;cursor:pointer;}button:focus-visible{outline:2px solid var(--green,#00684e);outline-offset:2px}button:active:not(:disabled){filter:brightness(.88)}button:disabled{opacity:.55;cursor:wait}svg{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.ds-stars{display:flex;justify-content:space-between;margin:20px auto 8px;max-width:315px}button{color:#61786e;width:48px;height:48px}svg{width:34px;height:34px;stroke-width:1.5}.ds-filled svg,button:hover svg,button:has(~ button:hover) svg{color:var(--green,#00684e);fill:currentColor}.ds-stars button:hover ~ button svg{color:#61786e;fill:none}p{margin:0;color:#50665e;text-align:center;font:1.0625rem/1.5 Heebo,Arial,sans-serif}"
+    },
+    {
+      "name": "Journal heading",
+      "kind": "card",
+      "refersTo": "journal",
+      "description": "Identify the journal on its mint surface.",
+      "html": "<div lang=\"he\" dir=\"rtl\"><section class=\"ds-journal\"><h2><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 5h14a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM7 2v6m10-6v6M2 11h20M7 15h.25M12 15h.25m4.75 0h.25M7 18h.25M12 18h.25\"/></svg>יומן יומי</h2></section></div>",
+      "css": "section{box-sizing:border-box;font:1rem/1.5 Heebo,Arial,sans-serif;color:var(--ink,#19211f);}section:focus-visible{outline:2px solid var(--green,#00684e);outline-offset:2px}svg{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.ds-journal{padding:30px 32px;background:var(--tint,#ebf8f2);border-radius:24px;overflow-wrap:anywhere}h2{display:flex;gap:14px;align-items:center;font:800 2rem/1.25 Heebo,Arial,sans-serif;letter-spacing:-.02em;margin:0}svg{width:1.15em;height:1.15em;color:var(--green,#00684e)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The daily notebook",
+    "overview": "The open white list holds ongoing tasks. A mint panel collects the marks for one day. Both read from right to left.\n\nThe same activity can appear in both places. Its circle controls completion in the list. Its chip records activity on the selected date.",
+    "keyCharacteristics": [
+      "Teal headings and outline icons organize the list.",
+      "Task names and notes align in separate columns.",
+      "A check and a change of color identify selected chips."
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep a 2px teal focus outline with a 2px offset.",
+      "Do preserve automatic text direction for user input."
+    ],
+    "donts": [
+      "Don't mark a task complete when its daily chip is selected.",
+      "Don't use color alone to indicate a recorded activity."
+    ]
+  }
+}

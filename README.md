@@ -1,0 +1,47 @@
+# Personal task manager
+
+A Hebrew task list and daily journal for one person. The Python server and the database run on your computer. Daily use works offline.
+
+## Run locally
+
+Use Python 3.11 or later. From the project folder on macOS or Linux, install the dependencies once.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Start the server with this command.
+
+```sh
+.venv/bin/python -m app
+```
+
+Open [the local app](http://127.0.0.1:8765/) in a modern browser. Keep the terminal running and press Ctrl+C to stop the server.
+
+## Daily use
+
+- Add a task with the button at the top or the plus sign beside a group. Press Enter to save.
+- Click a name or note to edit it. Press Enter to save or Escape to cancel. Hover over a row to reveal an empty note.
+- Select an activity in the journal to record it on the displayed date. Select it again to undo. Click the current star a second time to clear the rating.
+- Use a row's circle to finish a task. Reopen it in the completed section. Its recorded days remain intact.
+- Switch days with the arrows. On small screens, the calendar shortcut jumps directly to the journal.
+
+## Personal data
+
+A new installation starts empty. The default SQLite file lives at `~/.local/share/task-manager/tasks.sqlite3`, outside the repository. Everything in it stays local. The app has no account, synchronization or automatic backup. For a manual backup, stop the server and copy the database to a private location. Keep it outside the repository.
+
+The server listens only on the loopback interface. Use one active editing tab. Independent tabs can overwrite each other's edits. A failed save leaves the edit in the open tab. Retry before closing or refreshing.
+
+Set `TASK_MANAGER_DB` to an alternate file path to experiment without touching the default database.
+
+## Development
+
+The FastAPI entry point is `app/main.py`. The database connection and schema are in `database.py` and `schema.sql`. Routes are split between `items.py` and `journal.py`. The browser loads native JavaScript modules, CSS and locally bundled [Heebo](app/static/fonts/OFL.txt) fonts from `app/static/`. No frontend build step is required.
+
+Run the API tests using temporary databases.
+
+```sh
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m unittest -v
+```

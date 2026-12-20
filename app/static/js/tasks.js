@@ -1,10 +1,6 @@
 import { save } from "./api.js";
 import { icon } from "./icons.js";
-
-const groupIcons = new Map([
-  ["אישי", "home"], ["עבודה", "work"], ["לימודים ותרגול", "book"],
-  ["יצירה וספרות", "art"], ["ספורט וכושר", "sport"], ["נגינה", "music"],
-]);
+import { groupIcons, setupComposer } from "./composer.js";
 
 function button(label, className, symbol) {
   const control = document.createElement("button");
@@ -23,9 +19,16 @@ function editable(item, field, onSave) {
   control.type = "button";
   control.className = "field " + field;
   control.dir = "auto";
-  control.textContent = item[field] || "הוספת הערה";
-  control.classList.toggle("blank", !item[field]);
-  control.setAttribute("aria-label", (isName ? "עריכת שם " : "עריכת הערה עבור ") + item.name);
+  function refresh() {
+    control.textContent = item[field];
+    control.classList.toggle("blank", !item[field]);
+    if (!item[field]) {
+      const hint = document.createElement("span");
+      hint.textContent = "הוספת הערה";
+      control.append(icon("art"), hint);
+    }
+  }
+  refresh();
   control.onclick = () => {
     const input = document.createElement("input");
     input.className = control.className;
@@ -40,6 +43,7 @@ function editable(item, field, onSave) {
       if (event.isComposing) return;
       if (event.key === "Escape") input.value = item[field];
       if (event.key === "Enter" || event.key === "Escape") {
+        event.preventDefault();
         input.blur();
         control.focus();
       }
@@ -49,8 +53,7 @@ function editable(item, field, onSave) {
       input.replaceWith(control);
       if ((isName && !value) || item[field] === value) return;
       item[field] = value;
-      control.textContent = value || "הוספת הערה";
-      control.classList.toggle("blank", !value);
+      refresh();
       onSave();
     };
   };
@@ -61,68 +64,20 @@ export function setupTasks(items, onChange = () => {}) {
   const groups = document.querySelector("#groups");
   const finished = document.querySelector("#finished");
   const empty = document.querySelector("#empty");
-  const add = document.querySelector("#add");
-  const home = document.querySelector("#composer-home");
-  const form = document.querySelector("#composer");
-  const { task, group, custom } = form.elements;
-  const cancel = form.querySelector(".cancel");
-  let opener = add;
 
-  function persist(item) {
+  function persist(item, editing = false) {
     const { id, ...data } = item;
     save("/api/items/" + id, data);
-    onChange();
+    onChange(editing ? item : null);
   }
 
-  function showForm(name = "אישי", target = home, trigger = add) {
-    opener = trigger;
-    const names = new Set([...groupIcons.keys(), ...items.map(item => item.group_name)]);
-    group.replaceChildren(...Array.from(names, value => new Option(value, value)));
-    group.add(new Option("תחום חדש…", ""));
-    group.value = name;
-    group.hidden = target !== home;
-    custom.required = false;
-    custom.hidden = true;
-    cancel.hidden = !items.length;
-    add.hidden = target === home;
-    target.append(form);
-    form.hidden = false;
-    task.focus();
-  }
-
-  function hideForm() {
-    form.hidden = true;
-    home.append(form);
-    add.hidden = false;
-    form.reset();
-  }
-
-  group.onchange = () => {
-    custom.hidden = Boolean(group.value);
-    custom.required = !custom.hidden;
-    if (!custom.hidden) custom.focus();
-  };
-  add.onclick = () => showForm();
-  cancel.onclick = () => {
-    hideForm();
-    opener.focus();
-  };
-  form.onkeydown = (event) => {
-    if (event.key === "Escape" && !cancel.hidden) cancel.click();
-  };
-  form.onsubmit = (event) => {
-    event.preventDefault();
-    const name = task.value.trim();
-    const groupName = group.value || custom.value.trim();
-    if (!name) return task.focus();
-    if (!groupName) return custom.focus();
+  const composer = setupComposer(items, (name, groupName) => {
     const item = { id: crypto.randomUUID(), name, group_name: groupName, note: "", finished: false };
     items.push(item);
     persist(item);
-    hideForm();
     render();
     groups.querySelector(`[data-id="${item.id}"] .name`).focus();
-  };
+  });
 
   function makeRow(item) {
     const row = document.createElement("div");
@@ -145,11 +100,14 @@ export function setupTasks(items, onChange = () => {}) {
       toggle.title = action;
       toggle.setAttribute("aria-label", action + " " + item.name);
       name.setAttribute("aria-label", "עריכת שם " + item.name);
-      note.setAttribute("aria-label", "עריכת הערה עבור " + item.name);
+      const noteLabel = item.note ? "עריכת הערה עבור " + item.name + ", " + item.note
+        : "הוספת הערה עבור " + item.name;
+      note.setAttribute("aria-label", noteLabel);
+      note.title = noteLabel;
     }
     function update() {
       labels();
-      persist(item);
+      persist(item, true);
     }
     labels();
     row.append(toggle, name, note);
@@ -167,13 +125,7 @@ export function setupTasks(items, onChange = () => {}) {
         active.get(item.group_name).push(item);
       }
     }
-    // Keep any unsent form input if a row is completed while composing.
-    if (!form.hidden) {
-      home.append(form);
-      group.hidden = false;
-      add.hidden = true;
-      opener = add;
-    }
+    composer.keepDraft();
     groups.replaceChildren();
     for (const [name, entries] of active) {
       const section = document.createElement("section");
@@ -181,7 +133,7 @@ export function setupTasks(items, onChange = () => {}) {
       const title = document.createElement("h2");
       title.append(icon(groupIcons.get(name) || "folder"), name);
       const plus = button("הוספת משימה בתחום " + name, "icon-button", "plus");
-      plus.onclick = () => showForm(name, section, plus);
+      plus.onclick = () => composer.showForm(name, section, plus);
       header.append(title, plus);
       section.append(header, ...entries.map(makeRow));
       groups.append(section);
@@ -190,7 +142,7 @@ export function setupTasks(items, onChange = () => {}) {
     finished.querySelector(".count").textContent = done.length;
     finished.querySelector(".rows").replaceChildren(...done.map(makeRow));
     empty.hidden = !!items.length;
-    if (!items.length) showForm();
+    if (!items.length) composer.showForm();
   }
 
   render();
