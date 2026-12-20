@@ -146,7 +146,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 #language label {
   position: relative;
   text-align: center;
-  padding: 0 5px;
+  min-width: 30px;
   line-height: 24px;
   border-radius: inherit;
 }
@@ -157,7 +157,6 @@ html[dir="ltr"] :is(.date-controls, .move, #finished:not([open]) summary) svg { 
 @media (max-width: 1180px) {
   .list-header { flex-wrap: wrap; }
   .list-actions { margin-inline-start: auto; }
-  #language label { padding-inline: 3px; }
   .list-actions .jump span { display: none; }
   .list-actions .add span { display: none; }
   h1 { font-size: 1.625rem; }
