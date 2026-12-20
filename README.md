@@ -25,6 +25,7 @@ Open [the local app](http://127.0.0.1:8765/) in a modern browser. Keep the termi
 - Click a name or note to edit it. Press Enter to save or Escape to cancel. Hover over a row to reveal an empty note.
 - Select an activity in the journal to record it on the displayed date. Select it again to undo. Click the current star a second time to clear the rating.
 - Use a row's circle to finish a task. Reopen it in the completed section. Its recorded days remain intact.
+- Hover over a row or focus it with the keyboard to reveal the trash button. On touchscreens it is always visible. Confirming deletion permanently removes the task and its note. Previously recorded days keep a read-only copy of the activity name.
 - Switch days with the arrows. On small screens, the calendar shortcut jumps directly to the journal.
 
 ## Personal data

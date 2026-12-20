@@ -11,8 +11,8 @@ async function start() {
     const [items, entry] = await Promise.all([
       read("/api/items"), read("/api/days/" + dayKey(date)),
     ]);
-    const refreshChoices = setupJournal(items, date, entry);
-    setupTasks(items, refreshChoices);
+    const journal = setupJournal(items, date, entry);
+    setupTasks(items, journal);
     document.querySelector("main").hidden = false;
   } catch {
     showError("לא ניתן לטעון את הרשימה. כדאי לבדוק שהשרת המקומי פועל.", start);

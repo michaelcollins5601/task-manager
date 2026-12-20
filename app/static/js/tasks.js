@@ -1,4 +1,4 @@
-import { save } from "./api.js";
+import { remove, save } from "./api.js";
 import { icon } from "./icons.js";
 import { groupIcons, setupComposer } from "./composer.js";
 
@@ -60,15 +60,16 @@ function editable(item, field, onSave) {
   return control;
 }
 
-export function setupTasks(items, onChange = () => {}) {
+export function setupTasks(items, journal) {
   const groups = document.querySelector("#groups");
   const finished = document.querySelector("#finished");
   const empty = document.querySelector("#empty");
+  const dialog = document.querySelector("#delete-task");
 
   function persist(item, editing = false) {
     const { id, ...data } = item;
     save("/api/items/" + id, data);
-    onChange(editing ? item : null);
+    journal.refreshChoices(editing ? item : null);
   }
 
   const composer = setupComposer(items, (name, groupName) => {
@@ -78,6 +79,25 @@ export function setupTasks(items, onChange = () => {}) {
     render();
     groups.querySelector(`[data-id="${item.id}"] .name`).focus();
   });
+
+  function confirmDelete(item, row) {
+    dialog.querySelector("bdi").textContent = item.name;
+    dialog.returnValue = "cancel";
+    dialog.onclose = () => {
+      if (dialog.returnValue !== "delete") return;
+      const index = [...document.querySelectorAll(".row")].indexOf(row);
+      remove("/api/items/" + item.id);
+      items.splice(items.indexOf(item), 1);
+      journal.itemDeleted(item);
+      render();
+      const rows = document.querySelectorAll(".row");
+      const next = rows[index] ?? rows[index - 1];
+      const target = next?.closest("details:not([open])")?.querySelector("summary")
+        ?? next?.querySelector(".name") ?? document.querySelector("#composer input");
+      target.focus({ preventScroll: true });
+    };
+    dialog.showModal();
+  }
 
   function makeRow(item) {
     const row = document.createElement("div");
@@ -95,10 +115,14 @@ export function setupTasks(items, onChange = () => {}) {
     };
     const name = editable(item, "name", update);
     const note = editable(item, "note", update);
+    const trash = button("", "delete", "trash");
+    trash.onclick = () => confirmDelete(item, row);
     function labels() {
       const action = item.finished ? "החזרת משימה לרשימה" : "סימון כהושלמה";
       toggle.title = action;
       toggle.setAttribute("aria-label", action + " " + item.name);
+      trash.title = "מחיקת משימה";
+      trash.setAttribute("aria-label", "מחיקת משימה " + item.name);
       name.setAttribute("aria-label", "עריכת שם " + item.name);
       const noteLabel = item.note ? "עריכת הערה עבור " + item.name + ", " + item.note
         : "הוספת הערה עבור " + item.name;
@@ -110,7 +134,7 @@ export function setupTasks(items, onChange = () => {}) {
       persist(item, true);
     }
     labels();
-    row.append(toggle, name, note);
+    row.append(toggle, name, note, trash);
     return row;
   }
 

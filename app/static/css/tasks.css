@@ -32,7 +32,7 @@
 #groups .icon-button svg { width: 24px; height: 24px; }
 .row {
   display: grid;
-  grid-template-columns: 40px minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-columns: 40px minmax(0, 4fr) minmax(0, 5fr) 40px;
   align-items: center;
   border-radius: 8px;
   margin-inline: -5px;
@@ -56,9 +56,27 @@ button.field:hover, .toggle:hover { background: #f2f7f5; }
 .note { font-size: 1rem; color: var(--muted); }
 button.blank { display: flex; justify-content: start; font-size: .9375rem; }
 button.blank svg { width: 17px; height: 17px; }
+.delete { width: 40px; height: 40px; color: var(--muted); }
+.delete svg { width: 19px; height: 19px; }
+.delete:hover, .delete:focus-visible { color: #a12d22; background: #fff0eb; }
 @media (hover: hover) {
-  .row:not(:hover, :focus-within) button.blank { opacity: 0; }
+  .row:not(:hover, :focus-within) :is(button.blank, .delete) { opacity: 0; }
 }
+#delete-task {
+  width: min(390px, 92vw);
+  padding: 24px;
+  border: 0;
+  border-radius: 16px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#delete-task::backdrop { background: rgb(18 37 31 / 35%); }
+#delete-task p { margin-block: 12px 24px; color: var(--muted); }
+#delete-task form { display: flex; justify-content: end; gap: 12px; }
+#delete-task button { padding: 9px 18px; font-weight: 600; background: #edf2ef; }
+#delete-task button:hover { background: #dce5e1; }
+#delete-task [value="delete"] { color: white; background: #ab3126; }
+#delete-task [value="delete"]:hover { background: #89251c; }
 #finished { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 12px; }
 summary {
   display: flex;
@@ -83,7 +101,7 @@ summary::-webkit-details-marker { display: none; }
   .new-name { flex-basis: 100%; }
   .group-choice:has(input:required) { flex-basis: 100%; }
   #groups > section { margin-top: 16px; }
-  .row { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr); }
+  .row { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 40px; }
   .name { font-size: 1rem; }
   .note { font-size: .9375rem; }
 }

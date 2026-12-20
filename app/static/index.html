@@ -77,6 +77,14 @@
       </div>
     </section>
   </main>
+  <dialog id="delete-task" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <h2 id="delete-title">למחוק את המשימה ״<bdi></bdi>״?</h2>
+    <p id="delete-description">המשימה וההערה שלה יימחקו לצמיתות. סימונים שכבר נשמרו ביומן יישארו בו.</p>
+    <form method="dialog">
+      <button type="submit" value="cancel" autofocus>ביטול</button>
+      <button type="submit" value="delete">מחיקה</button>
+    </form>
+  </dialog>
   <p id="loading" role="status">בטעינה…</p>
   <noscript>כדי להשתמש ברשימה יש להפעיל JavaScript בדפדפן.</noscript>
 </body>

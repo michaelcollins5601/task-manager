@@ -16,3 +16,11 @@ CREATE TABLE IF NOT EXISTS day_items (
     item_id TEXT NOT NULL REFERENCES items(id),
     PRIMARY KEY (day, item_id)
 );
+
+-- A deleted task leaves only its recorded label on the days it was selected.
+CREATE TABLE IF NOT EXISTS journal_history (
+    day TEXT NOT NULL REFERENCES days(day) ON DELETE CASCADE,
+    item_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    PRIMARY KEY (day, item_id)
+);
