@@ -24,3 +24,16 @@ CREATE TABLE IF NOT EXISTS journal_history (
     name TEXT NOT NULL,
     PRIMARY KEY (day, item_id)
 );
+
+-- Both individual and category deletes preserve the same journal history.
+CREATE TRIGGER IF NOT EXISTS record_activity_before_delete
+BEFORE DELETE ON items
+BEGIN
+    INSERT INTO journal_history (day, item_id, name)
+    SELECT day, item_id, OLD.name FROM day_items WHERE item_id = OLD.id;
+    DELETE FROM day_items WHERE item_id = OLD.id;
+END;
+
+CREATE TABLE IF NOT EXISTS categories (
+    name TEXT PRIMARY KEY NOT NULL CHECK (length(name) BETWEEN 1 AND 50)
+);

@@ -31,6 +31,7 @@ def list_items(db: Database) -> list[Item]:
 def save_item(item_id: UUID, item: ItemData, db: Database) -> Item:
     """A stable client-generated ID makes a retried creation safe."""
     with db:
+        db.execute("INSERT OR IGNORE INTO categories (name) VALUES (?)", (item.group_name,))
         db.execute(
             """
             INSERT INTO items (id, name, group_name, note, finished) VALUES (?, ?, ?, ?, ?)
@@ -46,15 +47,5 @@ def save_item(item_id: UUID, item: ItemData, db: Database) -> Item:
 @router.delete("/{item_id}", status_code=204)
 def delete_item(item_id: UUID, db: Database) -> None:
     """Preserve recorded days and remove the task atomically, even on retry."""
-    key = (str(item_id),)
     with db:
-        db.execute(
-            """
-            INSERT INTO journal_history (day, item_id, name)
-            SELECT day, item_id, name FROM day_items JOIN items ON items.id = item_id
-            WHERE item_id = ?
-            """,
-            key,
-        )
-        db.execute("DELETE FROM day_items WHERE item_id = ?", key)
-        db.execute("DELETE FROM items WHERE id = ?", key)
+        db.execute("DELETE FROM items WHERE id = ?", (str(item_id),))

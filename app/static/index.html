@@ -36,6 +36,7 @@
           </div>
           <div class="group-choice">
             <select name="group" aria-label="תחום"></select>
+            <button type="button" class="delete" id="remove-category" hidden><span data-icon="trash"></span></button>
             <input name="custom" aria-label="שם התחום" placeholder="שם התחום" maxlength="50" dir="auto" hidden>
           </div>
           <button class="submit" type="submit">הוספה</button>
@@ -77,9 +78,10 @@
       </div>
     </section>
   </main>
-  <dialog id="delete-task" aria-labelledby="delete-title" aria-describedby="delete-description">
-    <h2 id="delete-title">למחוק את המשימה ״<bdi></bdi>״?</h2>
-    <p id="delete-description">המשימה וההערה שלה יימחקו לצמיתות. סימונים שכבר נשמרו ביומן יישארו בו.</p>
+  <dialog id="confirm-delete" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <h2 id="delete-title"><span></span> ״<bdi></bdi>״?</h2>
+    <p id="delete-description"></p>
+    <p id="delete-error" role="alert" hidden></p>
     <form method="dialog">
       <button type="submit" value="cancel" autofocus>ביטול</button>
       <button type="submit" value="delete">מחיקה</button>

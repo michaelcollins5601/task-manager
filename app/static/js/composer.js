@@ -3,23 +3,36 @@ export const groupIcons = new Map([
   ["יצירה וספרות", "art"], ["ספורט וכושר", "sport"], ["נגינה", "music"],
 ]);
 
-export function setupComposer(items, onCreate) {
+export function setupComposer(items, categories, onCreate, onDeleteCategory) {
   const add = document.querySelector("#add");
   const home = document.querySelector("#composer-home");
   const form = document.querySelector("#composer");
   const { task, group, custom } = form.elements;
   const cancel = form.querySelector(".cancel");
+  const trash = form.querySelector("#remove-category");
   let opener = add;
+
+  function showSelection() {
+    custom.hidden = Boolean(group.value);
+    custom.required = !custom.hidden;
+    // Hidden groups (empty or completed) have no header to delete them from.
+    trash.hidden = group.hidden || !group.value ||
+      items.some(item => !item.finished && item.group_name === group.value);
+    trash.title = "מחיקת הקטגוריה " + group.value;
+    trash.setAttribute("aria-label", trash.title);
+  }
+
+  function fillOptions(name) {
+    group.replaceChildren(...Array.from(categories, value => new Option(value, value)));
+    group.add(new Option("תחום חדש…", ""));
+    group.value = name === "" || categories.has(name) ? name : group.options[0].value;
+    showSelection();
+  }
 
   function showForm(name = "אישי", target = home, trigger = add) {
     opener = trigger;
-    const names = new Set([...groupIcons.keys(), ...items.map(item => item.group_name)]);
-    group.replaceChildren(...Array.from(names, value => new Option(value, value)));
-    group.add(new Option("תחום חדש…", ""));
-    group.value = name;
     group.hidden = target !== home;
-    custom.required = false;
-    custom.hidden = true;
+    fillOptions(name);
     cancel.hidden = !items.length;
     add.hidden = target === home;
     target.append(form);
@@ -34,9 +47,9 @@ export function setupComposer(items, onCreate) {
     form.reset();
   }
 
+  trash.onclick = () => onDeleteCategory(group.value);
   group.onchange = () => {
-    custom.hidden = Boolean(group.value);
-    custom.required = !custom.hidden;
+    showSelection();
     if (!custom.hidden) custom.focus();
   };
   add.onclick = () => showForm();
@@ -54,14 +67,16 @@ export function setupComposer(items, onCreate) {
     if (!name) return task.focus();
     if (!groupName) return custom.focus();
     hideForm();
+    categories.add(groupName);
     onCreate(name, groupName);
   };
 
-  // Keep unsent input when completion removes the group around the form.
   function keepDraft() {
-    if (form.hidden || form.parentNode === home) return;
-    home.append(form);
+    if (form.hidden) return;
+    if (form.parentNode !== home) home.append(form);
     group.hidden = false;
+    fillOptions(group.value);
+    cancel.hidden = !items.length;
     add.hidden = true;
     opener = add;
   }

@@ -60,3 +60,21 @@ async function flush() {
 window.addEventListener("beforeunload", (event) => {
   if (pending.length) event.preventDefault();
 });
+
+// A bulk deletion needs a fresh confirmation if the set of tasks changed.
+// Keep its dialog open until the server acknowledges the entire operation.
+export async function deleteCategory(name, items) {
+  if (pending.length) {
+    throw new Error("יש שינויים שטרם נשמרו. יש להשלים את השמירה לפני המחיקה.");
+  }
+  const response = await fetch("/api/categories", {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, item_ids: items.map(item => item.id) }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (response.status === 409) {
+    throw new Error("רשימת המשימות השתנתה. יש לרענן את הדף ולבדוק את הרשימה לפני המחיקה.");
+  }
+  if (!response.ok) throw new Error("המחיקה נכשלה. אפשר לנסות שוב.");
+}

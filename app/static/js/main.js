@@ -8,11 +8,11 @@ async function start() {
   loading.hidden = false;
   try {
     const date = new Date();
-    const [items, entry] = await Promise.all([
-      read("/api/items"), read("/api/days/" + dayKey(date)),
+    const [items, entry, categories] = await Promise.all([
+      read("/api/items"), read("/api/days/" + dayKey(date)), read("/api/categories"),
     ]);
     const journal = setupJournal(items, date, entry);
-    setupTasks(items, journal);
+    setupTasks(items, categories, journal);
     document.querySelector("main").hidden = false;
   } catch {
     showError("לא ניתן לטעון את הרשימה. כדאי לבדוק שהשרת המקומי פועל.", start);

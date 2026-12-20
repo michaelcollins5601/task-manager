@@ -149,9 +149,9 @@ export function setupJournal(items, date, entry) {
   showDate();
   refreshChoices();
   showRating();
-  function itemDeleted(item) {
-    archived.set(item.id, item.name);
+  function itemsDeleted(removed) {
+    for (const item of removed) archived.set(item.id, item.name);
     refreshChoices();
   }
-  return { refreshChoices, itemDeleted };
+  return { refreshChoices, itemsDeleted };
 }
