@@ -8,6 +8,18 @@ EMPTY = {"rating": None, "item_ids": []}
 
 
 class JournalTests(AppTest):
+    def test_each_day_remembers_selection_order_and_removes_duplicates(self):
+        a, b, c = (self.add_item(name) for name in ("A", "B", "C"))
+        today = {"rating": 3, "item_ids": [c, a, b]}
+        previous = {"rating": None, "item_ids": [b, a]}
+        self.client.put(YESTERDAY, json=previous)
+        result = self.client.put(TODAY, json={**today, "item_ids": [c, a, c, b]})
+        self.assertEqual(result.json(), today)
+        with self.open_app() as reopened:
+            self.assertEqual(reopened.get(TODAY).json(), today)
+            self.assertEqual(reopened.get(YESTERDAY).json(), previous)
+            self.assertEqual([item["id"] for item in reopened.get("/api/items").json()], [a, b, c])
+
     def test_delete_keeps_only_recorded_names_and_preserves_other_selections(self):
         removed = self.add_item("Activity")
         kept = self.add_item("Other")

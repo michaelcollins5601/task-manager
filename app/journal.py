@@ -14,7 +14,7 @@ class Entry(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     rating: StrictInt | None = Field(ge=1, le=5)
-    item_ids: set[UUID]
+    item_ids: list[UUID]
 
 
 class RecordedDay(Entry):
@@ -25,17 +25,20 @@ class RecordedDay(Entry):
 def read_day(day: date, db: Database) -> RecordedDay:
     rows = db.execute(
         """
-        SELECT rating, item_id, NULL AS name FROM days LEFT JOIN day_items USING (day)
+        SELECT rating, item_id, NULL AS name, 0 AS archived, day_items.rowid AS position
+        FROM days LEFT JOIN day_items USING (day)
         WHERE day = ?
         UNION ALL
-        SELECT rating, item_id, name FROM days JOIN journal_history USING (day)
+        SELECT rating, item_id, name, 1, journal_history.rowid
+        FROM days JOIN journal_history USING (day)
         WHERE day = ?
+        ORDER BY archived, position
         """,
         (day.isoformat(), day.isoformat()),
     ).fetchall()
     return RecordedDay(
         rating=rows[0]["rating"] if rows else None,
-        item_ids={row["item_id"] for row in rows if row["item_id"]},
+        item_ids=[row["item_id"] for row in rows if row["item_id"]],
         archived={row["item_id"]: row["name"] for row in rows if row["name"]},
     )
 
@@ -53,15 +56,17 @@ def save_day(day: date, entry: Entry, db: Database) -> Entry:
                 (key, entry.rating),
             )
             # Recorded labels remain independent of edits to live activities.
-            archived = {
+            archived = [
                 UUID(row["item_id"])
-                for row in db.execute("SELECT item_id FROM journal_history WHERE day = ?", (key,))
-            }
+                for row in db.execute("SELECT item_id FROM journal_history WHERE day = ? ORDER BY rowid", (key,))
+            ]
+            # Each save replaces the full day in display order, newest first.
+            live = [item for item in dict.fromkeys(entry.item_ids) if item not in archived]
             db.execute("DELETE FROM day_items WHERE day = ?", (key,))
             db.executemany(
                 "INSERT INTO day_items (day, item_id) VALUES (?, ?)",
-                [(key, str(item_id)) for item_id in entry.item_ids - archived],
+                [(key, str(item_id)) for item_id in live],
             )
     except sqlite3.IntegrityError as exc:
         raise HTTPException(status_code=422, detail="Unknown item") from exc
-    return Entry(rating=entry.rating, item_ids=entry.item_ids.union(archived))
+    return Entry(rating=entry.rating, item_ids=live + archived)
