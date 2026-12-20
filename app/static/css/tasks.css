@@ -130,20 +130,12 @@ summary::-webkit-details-marker { display: none; }
 
 html[dir="ltr"] .field, html[dir="ltr"] #composer input:placeholder-shown { text-align: left; }
 
-#groups header { margin-inline-start: -5px; gap: 0; }
-#groups h2 { flex: 1; padding-inline-start: 9px; }
-#groups .row { grid-template-columns: 24px 40px minmax(0, 4fr) minmax(0, 5fr) 40px 40px; }
-.grip {
-  width: 24px;
-  height: 40px;
+#groups :is(h2, button.name) {
   cursor: grab;
   touch-action: none;
   user-select: none;
-  color: var(--muted);
-  opacity: .55;
+  -webkit-touch-callout: none;
 }
-.grip svg { width: 18px; stroke-width: 3.5; }
-.grip:hover, .grip:focus-visible { opacity: 1; color: var(--green); background: var(--tint); }
 #groups.ordering, #groups.ordering * { cursor: grabbing; user-select: none; }
 .dragging { opacity: .45; background: var(--tint); }
 .drop-before, .drop-after { position: relative; }
@@ -159,7 +151,7 @@ html[dir="ltr"] .field, html[dir="ltr"] #composer input:placeholder-shown { text
 .drop-before::before { top: -2px; }
 .drop-after::after { bottom: -2px; }
 @media (max-width: 520px) {
-  #groups .row { grid-template-columns: 24px 36px minmax(0, 1fr) minmax(0, 1fr) 36px 36px; }
+  #groups .row { grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr) 36px 36px; }
   #groups .row :is(.toggle, .delete, .move) { width: 36px; }
-  #groups .row:has(button.blank) { grid-template-columns: 24px 36px minmax(0, 1fr) 36px 36px 36px; }
+  #groups .row:has(button.blank) { grid-template-columns: 36px minmax(0, 1fr) 36px 36px 36px; }
 }

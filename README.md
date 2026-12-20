@@ -24,7 +24,7 @@ Open [the local app](http://127.0.0.1:8765/) in a modern browser. Keep the termi
 - Use the monitor, sun or moon beside the language button to choose the system appearance (default), light or dark mode. The browser remembers your choice.
 - Switch languages with **English** or **עברית** at the top. The browser remembers the choice. Built-in categories have localized labels. Custom names and notes keep their original text.
 - Use the pencil by a category heading to rename it. For an empty or completed category, select it in the add form to find the pencil.
-- Drag the dotted handle to reorder a category or a task. Drop a task on another group to move it. With a handle focused, use the up and down arrows to reorder within the list or group.
+- Drag a category heading or task name to reorder it. Drop a task on another group to move it. With the heading or name focused, use the up and down arrows to reorder within the list or group.
 - Use the folder arrow on a task to move it to an existing or new category. The task keeps its note, completion state and journal history.
 - Add a task with the button at the top or the plus sign beside a group. Press Enter to save.
 - Click a name or note to edit it. Press Enter to save or Escape to cancel. Hover over a row to reveal an empty note.

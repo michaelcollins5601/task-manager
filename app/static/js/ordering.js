@@ -33,11 +33,11 @@ export function setupOrdering(groups, items, categories, refresh) {
     }
     save("/api/order", { categories: [...categories], item_ids: items.map(item => item.id), move });
     refresh();
-    focus().querySelector(".grip").focus();
+    focus().querySelector("h2, button.name").focus();
   }
 
   function sourceFor(event) {
-    return event.target.closest(".grip")?.closest(".row, section");
+    return event.target.closest("h2, button.name")?.closest(".row, section");
   }
 
   groups.addEventListener("keydown", event => {
@@ -90,13 +90,16 @@ export function setupOrdering(groups, items, categories, refresh) {
   groups.addEventListener("pointerdown", event => {
     const source = sourceFor(event);
     if (!source || drag || event.button !== 0 || !event.isPrimary) return;
-    groups.setPointerCapture(event.pointerId);
     drag = { id: event.pointerId, source, x: event.clientX, y: event.clientY };
   });
-  groups.addEventListener("pointermove", event => {
+  window.addEventListener("pointermove", event => {
     if (event.pointerId !== drag?.id) return;
-    if (!drag.started && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 4) return;
-    drag.started = true;
+    if (!drag.started) {
+      if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
+      // Capture only after movement so a normal click still edits the task.
+      groups.setPointerCapture(event.pointerId);
+      drag.started = true;
+    }
     drag.x = event.clientX;
     drag.y = event.clientY;
     drag.source.classList.add("dragging");
@@ -105,13 +108,16 @@ export function setupOrdering(groups, items, categories, refresh) {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(scrollAtEdge);
   });
-  groups.addEventListener("pointerup", event => {
+  window.addEventListener("pointerup", event => {
     if (event.pointerId !== drag?.id) return;
     const { source, target, after } = drag;
     cancel();
     commit(source, target, after);
   });
   groups.addEventListener("lostpointercapture", event => {
+    if (event.target === groups && event.pointerId === drag?.id) cancel();
+  });
+  window.addEventListener("pointercancel", event => {
     if (event.pointerId === drag?.id) cancel();
   });
   window.addEventListener("blur", cancel);
