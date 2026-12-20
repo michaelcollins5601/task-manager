@@ -62,7 +62,7 @@ button.blank svg { width: 17px; height: 17px; }
 @media (hover: hover) {
   .row:not(:hover, :focus-within) :is(button.blank, .delete) { opacity: 0; }
 }
-#delete-task {
+#confirm-delete {
   width: min(390px, 92vw);
   padding: 24px;
   border: 0;
@@ -70,13 +70,13 @@ button.blank svg { width: 17px; height: 17px; }
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-#delete-task::backdrop { background: rgb(18 37 31 / 35%); }
-#delete-task p { margin-block: 12px 24px; color: var(--muted); }
-#delete-task form { display: flex; justify-content: end; gap: 12px; }
-#delete-task button { padding: 9px 18px; font-weight: 600; background: #edf2ef; }
-#delete-task button:hover { background: #dce5e1; }
-#delete-task [value="delete"] { color: white; background: #ab3126; }
-#delete-task [value="delete"]:hover { background: #89251c; }
+#confirm-delete::backdrop { background: rgb(18 37 31 / 35%); }
+#confirm-delete p { margin-block: 12px 24px; color: var(--muted); }
+#confirm-delete form { display: flex; justify-content: end; gap: 12px; }
+#confirm-delete button { padding: 9px 18px; font-weight: 600; background: #edf2ef; }
+#confirm-delete button:hover { background: #dce5e1; }
+#confirm-delete [value="delete"] { color: white; background: #ab3126; }
+#confirm-delete [value="delete"]:hover { background: #89251c; }
 #finished { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 12px; }
 summary {
   display: flex;
@@ -104,4 +104,11 @@ summary::-webkit-details-marker { display: none; }
   .row { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 40px; }
   .name { font-size: 1rem; }
   .note { font-size: .9375rem; }
+}
+
+.group-actions { display: flex; align-items: center; gap: 4px; }
+.group-choice > .delete { flex: 0 0 40px; }
+#confirm-delete #delete-error { color: #a12d22; }
+@media (hover: hover) {
+  #groups header:not(:hover, :focus-within) .delete { opacity: 0; }
 }
