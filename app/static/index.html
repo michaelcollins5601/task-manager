@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>משימות ויומן יומי</title>
+  <link rel="icon" href="/static/check.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/tasks.css">
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+  <div id="error" role="alert" hidden>
+    <span></span>
+    <button type="button">ניסיון חוזר</button>
+  </div>
+  <main hidden>
+    <section id="tasks" aria-labelledby="list-title">
+      <header class="list-header">
+        <h1 id="list-title">משימות ופעילויות</h1>
+        <button id="add" class="add" type="button"><span data-icon="plus"></span>הוספה</button>
+      </header>
+      <div id="empty" hidden>
+        <img src="/static/notebook.svg" alt="" width="164" height="120">
+        <h2>מה המשימה הראשונה שלך?</h2>
+      </div>
+      <div id="composer-home">
+        <form id="composer" hidden>
+          <div class="new-name">
+            <input name="task" aria-label="שם המשימה" maxlength="120" placeholder="שם המשימה או הפעילות" dir="auto" required>
+          </div>
+          <div class="group-choice">
+            <select name="group" aria-label="תחום"></select>
+            <input name="custom" aria-label="שם התחום" placeholder="שם התחום" maxlength="50" dir="auto" hidden>
+          </div>
+          <button class="submit" type="submit">הוספה</button>
+          <button class="icon-button cancel" type="button" aria-label="ביטול" title="ביטול"><span data-icon="close"></span></button>
+        </form>
+      </div>
+      <div id="groups"></div>
+      <details id="finished" hidden>
+        <summary><span data-icon="left"></span>הושלמו <span class="count"></span></summary>
+        <div class="rows"></div>
+      </details>
+    </section>
+  </main>
+  <p id="loading" role="status">בטעינה…</p>
+  <noscript>כדי להשתמש ברשימה יש להפעיל JavaScript בדפדפן.</noscript>
+</body>
+</html>

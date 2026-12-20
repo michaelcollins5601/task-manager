@@ -1,0 +1,30 @@
+const paths = {
+  plus: "M12 4v16M4 12h16",
+  close: "M6 6l12 12M6 18L18 6",
+  check: "m4 12 5 5L20 6",
+  left: "m15 5-7 7 7 7",
+  folder: "M3 5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+  work: "M9 6V4q0-2 2-2h2q2 0 2 2v2M5 6h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM2 11q10 5 20 0M12 12v3",
+  book: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+  art: "M5 15 17 3a3 3 0 0 1 4 4L9 19l-6 2zM14 6l4 4M5 15l4 4",
+  sport: "M3 10q2 2 5 0l4-5 4 6 5 3q1 1 1 3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM3 16h18m-9-7-2 2m5 0-2 2",
+  music: "M9 17V5l12-3v13M9 9l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0ZM21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0Z",
+  home: "M3 10 12 3l9 7v10H3zM10 20v-7h4v7",
+};
+
+export function icon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", paths[name]);
+  svg.append(path);
+  return svg;
+}
+
+export function insertIcons() {
+  for (const node of document.querySelectorAll("[data-icon]")) {
+    node.replaceWith(icon(node.dataset.icon));
+  }
+}
