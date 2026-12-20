@@ -1,5 +1,5 @@
 #journal {
-  --muted: #50665e;
+  --muted: light-dark(#50665e, #b1c9c0);
   padding: 30px 32px;
   background: var(--tint);
   border-radius: 24px;
@@ -30,12 +30,12 @@
 .date-controls time { display: block; font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .date-controls .icon-button { color: var(--ink); }
 #today { font-weight: 650; color: var(--green); padding: 3px 10px; }
-.date-controls button:hover { background: #d4f0e4; }
-#day-error { padding-bottom: 12px; color: #8d3418; }
+.date-controls button:hover { background: var(--hover); }
+#day-error { padding-bottom: 12px; color: var(--danger); }
 #day-error button { text-decoration: underline; }
 #journal[aria-busy] { cursor: progress; }
 #journal[aria-busy] button { pointer-events: none; }
-.activities, .rating { padding-top: 24px; border-top: 1px solid #c9ded5; }
+.activities, .rating { padding-top: 24px; border-top: 1px solid light-dark(#c9ded5, #39564c); }
 .activities { padding-bottom: 28px; }
 #choices {
   margin-top: 20px;
@@ -46,8 +46,8 @@
 #choices:empty { display: none; }
 #journal-empty { padding-top: 16px; }
 .chip {
-  background: white;
-  border: 1px solid #cadad2;
+  background: var(--surface);
+  border: 1px solid light-dark(#cadad2, #476358);
   font-size: 1.0625rem;
   line-height: 1.35;
   font-weight: 500;
@@ -55,14 +55,13 @@
   max-width: 100%;
   padding: 8px 20px;
   border-radius: 13px;
-  transition: background-color .16s ease-out, border-color .16s ease-out;
 }
 .chip svg { display: none; width: 18px; height: 18px; stroke-width: 2.6; }
 .chip:hover { border-color: var(--green); }
 .chip[aria-pressed="true"] {
-  border-color: #a7dfc6;
-  color: #005d45;
-  background: #c3f2dc;
+  border-color: light-dark(#a7dfc6, #449373);
+  color: light-dark(#005d45, #d5fff0);
+  background: light-dark(#c3f2dc, #235c48);
   padding-inline: 8px;
 }
 .chip[aria-pressed="true"] svg { display: block; }
@@ -78,7 +77,7 @@
 .chip.archived svg { display: block; }
 .chip bdi { min-width: 0; }
 #stars { display: flex; justify-content: space-between; margin: 20px auto 8px; max-width: 315px; }
-#stars button { color: #61786e; width: 48px; height: 48px; }
+#stars button { color: light-dark(#61786e, #90afa4); width: 48px; height: 48px; }
 #stars svg { width: 34px; height: 34px; stroke-width: 1.5; }
 #stars .filled svg { color: var(--green); fill: currentColor; }
 #rating-description { text-align: center; }
@@ -99,8 +98,8 @@
   width: 100%;
   font: inherit;
   color: var(--ink);
-  background: white;
-  border: 1px solid #cadad2;
+  background: var(--surface);
+  border: 1px solid light-dark(#cadad2, #476358);
   border-radius: 12px;
   padding: 10px 14px;
   resize: vertical;

@@ -2,6 +2,10 @@
 export const messages = {
   dragTask: ["גרירה או שימוש בחצים לסידור המשימה ", "Drag or use arrow keys to reorder task "],
   dragCategory: ["גרירה או שימוש בחצים לסידור הקטגוריה ", "Drag or use arrow keys to reorder category "],
+  appearance: ["מצב תצוגה", "Appearance"],
+  systemTheme: ["לפי הגדרות המחשב", "Use system setting"],
+  lightTheme: ["בהיר", "Light"],
+  darkTheme: ["כהה", "Dark"],
   pageTitle: ["משימות ויומן יומי", "Tasks and daily journal"],
   retry: ["ניסיון חוזר", "Retry"],
   tasks: ["משימות ופעילויות", "Tasks & activities"],
