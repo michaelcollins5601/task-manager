@@ -24,16 +24,15 @@
         <h1 id="list-title" data-text="tasks"></h1>
         <div class="list-actions">
           <a class="jump" href="#journal" data-aria-label="toJournal"><span data-icon="calendar"></span><span data-text="journalLink"></span></a>
-          <label class="theme-picker">
-            <span data-icon="monitor"></span>
-            <span data-icon="sun"></span>
-            <span data-icon="moon"></span>
-            <select id="theme" data-aria-label="appearance" data-title="appearance">
-              <option value="system" data-text="systemTheme"></option>
-              <option value="light" data-text="lightTheme"></option>
-              <option value="dark" data-text="darkTheme"></option>
-            </select>
-          </label>
+          <div class="theme-picker">
+            <button type="button" id="theme" data-aria-label="appearance" data-title="appearance"
+                    aria-expanded="false" aria-controls="theme-options"></button>
+            <div id="theme-options" role="group" data-aria-label="appearance" hidden>
+              <button type="button" value="system" data-aria-label="systemTheme"><span data-icon="monitor"></span></button>
+              <button type="button" value="light" data-aria-label="lightTheme"><span data-icon="sun"></span></button>
+              <button type="button" value="dark" data-aria-label="darkTheme"><span data-icon="moon"></span></button>
+            </div>
+          </div>
           <button id="language" type="button"><span data-icon="globe"></span><span></span></button>
           <button id="add" class="add" type="button" data-aria-label="add"><span data-icon="plus"></span><span data-text="add"></span></button>
         </div>

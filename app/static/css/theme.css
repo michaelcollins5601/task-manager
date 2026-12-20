@@ -15,19 +15,42 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
-.theme-picker {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 9px;
-  color: var(--muted);
+.theme-picker { position: relative; }
+.theme-picker button { width: 40px; height: 40px; color: var(--muted); }
+.theme-picker svg { width: 20px; height: 20px; }
+.theme-picker button:hover, #theme[aria-expanded="true"] {
+  color: var(--green);
+  background: var(--tint);
 }
-.theme-picker:hover { color: var(--green); background: var(--tint); }
-.theme-picker:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
-.theme-picker svg { display: none; width: 20px; height: 20px; }
-[data-theme="system"] .theme-picker svg:nth-of-type(1),
-[data-theme="light"] .theme-picker svg:nth-of-type(2),
-[data-theme="dark"] .theme-picker svg:nth-of-type(3) { display: block; }
-#theme { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+#theme-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 5px 18px rgb(0 0 0 / 12%);
+}
+#theme-options button { position: relative; }
+#theme-options [aria-pressed="true"] { color: var(--page); background: var(--green); }
+#theme-options button:hover::after,
+#theme-options:not(:has(button:hover)) button:focus-visible::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: .875rem;
+  font-weight: 500;
+  background: var(--ink);
+  color: var(--page);
+  pointer-events: none;
+}
