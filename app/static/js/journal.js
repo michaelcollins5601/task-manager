@@ -91,7 +91,9 @@ export function setupJournal(items, date, entry, categories) {
       const order = new Set([...selected, ...chips.keys()]);
       choices.replaceChildren(...Array.from(order, id => chips.get(id)).filter(Boolean));
     }
-    for (const item of items) {
+    const ranks = new Map([...categories].map((name, index) => [name, index]));
+    const ordered = [...items].sort((a, b) => ranks.get(a.group_name) - ranks.get(b.group_name));
+    for (const item of ordered) {
       if (item.finished && !selected.has(item.id)) continue;
       const chip = document.createElement("button");
       chip.type = "button";

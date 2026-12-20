@@ -23,7 +23,10 @@ class Item(ItemData):
 
 @router.get("")
 def list_items(db: Database) -> list[Item]:
-    rows = db.execute("SELECT * FROM items ORDER BY rowid")
+    rows = db.execute(
+        "SELECT id, name, group_name, note, finished FROM items "
+        "ORDER BY position IS NULL, position, rowid"
+    )
     return [Item(**{**row, "finished": bool(row["finished"])}) for row in rows]
 
 

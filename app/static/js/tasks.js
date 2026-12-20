@@ -2,6 +2,7 @@ import { categoryLabel, t, categoryWarning } from "./i18n.js";
 import { deleteCategory, remove, save } from "./api.js";
 import { confirmDeletion } from "./deletion.js";
 import { editCategory, chooseCategory } from "./category-editor.js";
+import { setupOrdering } from "./ordering.js";
 import { icon } from "./icons.js";
 import { groupIcons, setupComposer } from "./composer.js";
 
@@ -144,6 +145,7 @@ export function setupTasks(items, categories, journal) {
     const row = document.createElement("div");
     row.className = "row";
     row.dataset.id = item.id;
+    const grip = button("", "grip", "grip");
     const toggle = button("", "toggle", "check");
     toggle.onclick = () => {
       item.finished = !item.finished;
@@ -168,6 +170,8 @@ export function setupTasks(items, categories, journal) {
     const trash = button("", "delete", "trash");
     trash.onclick = () => confirmDelete(item, row);
     function labels() {
+      grip.title = t("dragTask") + item.name;
+      grip.setAttribute("aria-label", grip.title);
       const action = item.finished ? t("restore") : t("complete");
       toggle.title = action;
       toggle.setAttribute("aria-label", action + " " + item.name);
@@ -186,6 +190,7 @@ export function setupTasks(items, categories, journal) {
       persist(item, true);
     }
     labels();
+    if (!item.finished) row.append(grip);
     row.append(toggle, name, note, move, trash);
     return row;
   }
@@ -203,8 +208,11 @@ export function setupTasks(items, categories, journal) {
     }
     composer.keepDraft();
     groups.replaceChildren();
-    for (const [name, entries] of active) {
+    for (const name of categories) {
+      const entries = active.get(name);
+      if (!entries) continue;
       const section = document.createElement("section");
+      section.dataset.category = name;
       const header = document.createElement("header");
       const title = document.createElement("h2");
       const label = categoryLabel(name, categories);
@@ -218,7 +226,7 @@ export function setupTasks(items, categories, journal) {
       const pencil = button(t("renameCategory") + label, "rename icon-button", "art");
       pencil.onclick = () => rename(name);
       actions.append(pencil, trash, plus);
-      header.append(title, actions);
+      header.append(button(t("dragCategory") + label, "grip", "grip"), title, actions);
       section.append(header, ...entries.map(makeRow));
       groups.append(section);
     }
@@ -229,6 +237,10 @@ export function setupTasks(items, categories, journal) {
     if (!items.length && document.querySelector("#composer").hidden) composer.showForm();
   }
 
+  setupOrdering(groups, items, categories, () => {
+    render();
+    journal.refreshChoices();
+  });
   render();
   return render;
 }

@@ -30,6 +30,17 @@ def initialize(path: Path) -> None:
         if db.execute("PRAGMA user_version").fetchone()[0] < 2:
             db.execute("ALTER TABLE days ADD COLUMN note TEXT NOT NULL DEFAULT ''")
             db.execute("PRAGMA user_version = 2")
+        if db.execute("PRAGMA user_version").fetchone()[0] < 3:
+            db.execute("ALTER TABLE items ADD COLUMN position INTEGER")
+            db.execute("ALTER TABLE categories ADD COLUMN position INTEGER")
+            # The previous UI ordered groups by their first visible task.
+            db.execute("""
+                UPDATE categories SET position = (
+                    SELECT min(items.rowid) FROM items
+                    WHERE items.group_name = categories.name AND finished = 0
+                )
+            """)
+            db.execute("PRAGMA user_version = 3")
 
 
 def connection(request: Request) -> Iterator[sqlite3.Connection]:

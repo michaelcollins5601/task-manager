@@ -1,5 +1,7 @@
 // Each entry contains the Hebrew and English interface text.
 export const messages = {
+  dragTask: ["גרירה או שימוש בחצים לסידור המשימה ", "Drag or use arrow keys to reorder task "],
+  dragCategory: ["גרירה או שימוש בחצים לסידור הקטגוריה ", "Drag or use arrow keys to reorder category "],
   pageTitle: ["משימות ויומן יומי", "Tasks and daily journal"],
   retry: ["ניסיון חוזר", "Retry"],
   tasks: ["משימות ופעילויות", "Tasks & activities"],
