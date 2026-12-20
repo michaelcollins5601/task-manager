@@ -119,27 +119,56 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 }
 
 #language {
-  min-height: 40px;
-  padding-inline: 9px;
-  font-size: .9375rem;
-  font-weight: 550;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  flex: none;
+  padding: 3px;
+  border-radius: 24px;
+  background: var(--secondary);
   color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 600;
 }
-#language:hover { color: var(--green); background: var(--tint); }
-#language svg { width: 18px; height: 18px; }
+#language::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: inherit;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 14%);
+}
+#language:has([value="he"]:checked)::before { transform: translateX(100%); }
+@media (prefers-reduced-motion: no-preference) {
+  #language::before { transition: transform .18s ease-out; }
+}
+#language label {
+  position: relative;
+  text-align: center;
+  padding: 0 8px;
+  line-height: 28px;
+  border-radius: inherit;
+}
+#language label:has(:checked), #language label:hover { color: var(--green); }
+#language label:has(:focus-visible) { outline: 2px solid var(--green); }
+#language input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 html[dir="ltr"] :is(.date-controls, .move, #finished:not([open]) summary) svg { transform: scaleX(-1); }
-@media (max-width: 670px), (min-width: 851px) and (max-width: 1120px) {
+@media (max-width: 1180px) {
   .list-header { flex-wrap: wrap; }
   .list-actions { margin-inline-start: auto; }
-  #language svg { display: none; }
-  #language { padding-inline: 5px; }
+  #language label { padding-inline: 5px; }
+  .list-actions .jump span { display: none; }
   .list-actions .add span { display: none; }
   h1 { font-size: 1.625rem; }
 }
-@media (max-width: 450px) {
+@media (max-width: 520px) {
   .list-header { gap: 10px; }
   .list-actions { width: 100%; gap: 4px; }
   .list-actions .jump { margin-inline-end: auto; }
   .list-actions .jump span, .list-actions .add span { display: inline; }
   h1 { font-size: 1.5rem; }
+}
+@media (max-width: 360px) {
+  .list-actions .jump span { display: none; }
 }
