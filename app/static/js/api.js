@@ -4,6 +4,9 @@ const pending = [];
 let busy = false;
 
 export async function read(path) {
+  // A day can be reopened before its last edit reaches SQLite.
+  const draft = pending.findLast(edit => edit.path === path);
+  if (draft) return JSON.parse(draft.body);
   const response = await fetch(path, { cache: "no-store", signal: AbortSignal.timeout(10000) });
   if (!response.ok) throw new Error("Load failed");
   return response.json();

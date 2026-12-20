@@ -5,3 +5,14 @@ CREATE TABLE IF NOT EXISTS items (
     note TEXT NOT NULL DEFAULT '' CHECK (length(note) <= 300),
     finished INTEGER NOT NULL DEFAULT 0 CHECK (finished IN (0, 1))
 );
+
+CREATE TABLE IF NOT EXISTS days (
+    day TEXT PRIMARY KEY NOT NULL,
+    rating INTEGER CHECK (rating BETWEEN 1 AND 5)
+);
+
+CREATE TABLE IF NOT EXISTS day_items (
+    day TEXT NOT NULL REFERENCES days(day) ON DELETE CASCADE,
+    item_id TEXT NOT NULL REFERENCES items(id),
+    PRIMARY KEY (day, item_id)
+);
