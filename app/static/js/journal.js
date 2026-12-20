@@ -18,14 +18,17 @@ export function setupJournal(items, date, entry, categories) {
   const choices = document.querySelector("#choices");
   const stars = document.querySelector("#stars");
   const description = document.querySelector("#rating-description");
+  const note = document.querySelector("#daily-note");
+  note.value = entry.note ?? "";
+  note.addEventListener("input", persist);
   let selected = new Set(entry.item_ids);
-  // Keep names for queued day edits, which contain just IDs and a rating.
+  // Keep names for queued day edits, which contain no label metadata.
   const archived = new Map(Object.entries(entry.archived ?? {}));
   let rating = entry.rating;
   let loading = false;
 
   function persist() {
-    save("/api/days/" + dayKey(date), { rating, item_ids: [...selected] });
+    save("/api/days/" + dayKey(date), { rating, item_ids: [...selected], note: note.value });
   }
 
   function showDate() {
@@ -41,6 +44,7 @@ export function setupJournal(items, date, entry, categories) {
   async function openDay(target) {
     if (loading) return;
     loading = true;
+    note.readOnly = true;
     error.hidden = true;
     journal.setAttribute("aria-busy", "true");
     try {
@@ -49,6 +53,7 @@ export function setupJournal(items, date, entry, categories) {
       selected = new Set(data.item_ids);
       for (const [id, name] of Object.entries(data.archived ?? {})) archived.set(id, name);
       rating = data.rating;
+      note.value = data.note ?? "";
       showDate();
       refreshChoices();
       showRating();
@@ -59,6 +64,7 @@ export function setupJournal(items, date, entry, categories) {
     } finally {
       journal.removeAttribute("aria-busy");
       loading = false;
+      note.readOnly = false;
     }
   }
 
