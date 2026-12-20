@@ -145,7 +145,6 @@ export function setupTasks(items, categories, journal) {
     const row = document.createElement("div");
     row.className = "row";
     row.dataset.id = item.id;
-    const grip = button("", "grip", "grip");
     const toggle = button("", "toggle", "check");
     toggle.onclick = () => {
       item.finished = !item.finished;
@@ -170,8 +169,10 @@ export function setupTasks(items, categories, journal) {
     const trash = button("", "delete", "trash");
     trash.onclick = () => confirmDelete(item, row);
     function labels() {
-      grip.title = t("dragTask") + item.name;
-      grip.setAttribute("aria-label", grip.title);
+      if (!item.finished) {
+        name.title = t("dragTask") + item.name;
+        name.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown");
+      }
       const action = item.finished ? t("restore") : t("complete");
       toggle.title = action;
       toggle.setAttribute("aria-label", action + " " + item.name);
@@ -190,7 +191,6 @@ export function setupTasks(items, categories, journal) {
       persist(item, true);
     }
     labels();
-    if (!item.finished) row.append(grip);
     row.append(toggle, name, note, move, trash);
     return row;
   }
@@ -226,7 +226,10 @@ export function setupTasks(items, categories, journal) {
       const pencil = button(t("renameCategory") + label, "rename icon-button", "art");
       pencil.onclick = () => rename(name);
       actions.append(pencil, trash, plus);
-      header.append(button(t("dragCategory") + label, "grip", "grip"), title, actions);
+      title.tabIndex = 0;
+      title.title = t("dragCategory") + label;
+      title.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown");
+      header.append(title, actions);
       section.append(header, ...entries.map(makeRow));
       groups.append(section);
     }
