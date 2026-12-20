@@ -28,11 +28,11 @@
 #groups > section { margin-top: 24px; }
 #groups header { margin-bottom: 4px; color: var(--green); }
 #groups h2 { display: flex; align-items: center; gap: 12px; overflow-wrap: anywhere; }
-#groups .icon-button { margin-inline-end: -6px; }
-#groups .icon-button svg { width: 24px; height: 24px; }
+#groups header .icon-button { margin-inline-end: -6px; }
+#groups header .icon-button svg { width: 24px; height: 24px; }
 .row {
   display: grid;
-  grid-template-columns: 40px minmax(0, 4fr) minmax(0, 5fr) 40px;
+  grid-template-columns: 40px minmax(0, 4fr) minmax(0, 5fr) 40px 40px;
   align-items: center;
   border-radius: 8px;
   margin-inline: -5px;
@@ -60,7 +60,7 @@ button.blank svg { width: 17px; height: 17px; }
 .delete svg { width: 19px; height: 19px; }
 .delete:hover, .delete:focus-visible { color: #a12d22; background: #fff0eb; }
 @media (hover: hover) {
-  .row:not(:hover, :focus-within) :is(button.blank, .delete) { opacity: 0; }
+  .row:not(:hover, :focus-within) :is(button.blank, .delete, .move) { opacity: 0; }
 }
 dialog {
   width: min(390px, 92vw);
@@ -101,7 +101,7 @@ summary::-webkit-details-marker { display: none; }
   .new-name { flex-basis: 100%; }
   .group-choice:has(input:required) { flex-basis: 100%; }
   #groups > section { margin-top: 16px; }
-  .row { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 40px; }
+  .row { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 40px 40px; }
   .name { font-size: 1rem; }
   .note { font-size: .9375rem; }
 }
@@ -119,6 +119,9 @@ summary::-webkit-details-marker { display: none; }
 #groups .rename.icon-button svg, .rename svg { width: 18px; height: 18px; }
 #category-editor form { display: grid; gap: 18px; }
 #category-editor [role="alert"] { color: #a12d22; }
+.move { color: var(--muted); }
+.move svg { width: 21px; height: 21px; }
+.editor-field { display: grid; gap: 10px; min-width: 0; }
 .editor-field > * { width: 100%; }
 .editor-actions { display: flex; justify-content: end; gap: 12px; }
 .editor-actions .cancel { padding: 8px 16px; background: #edf2ef; }
