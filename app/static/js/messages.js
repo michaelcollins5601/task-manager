@@ -2,6 +2,7 @@
 export const messages = {
   dragTask: ["גרירה או שימוש בחצים לסידור המשימה ", "Drag or use arrow keys to reorder task "],
   dragCategory: ["גרירה או שימוש בחצים לסידור הקטגוריה ", "Drag or use arrow keys to reorder category "],
+  language: ["שפת הממשק", "Interface language"],
   appearance: ["מצב תצוגה", "Appearance"],
   systemTheme: ["לפי הגדרות המחשב", "Use system setting"],
   lightTheme: ["בהיר", "Light"],

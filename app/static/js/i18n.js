@@ -23,15 +23,12 @@ export function translatePage() {
       node.setAttribute(attribute, t(node.getAttribute(key)));
     }
   }
-  const button = document.querySelector("#language");
-  button.lang = english ? "he" : "en";
-  button.querySelector("span").textContent = english ? "עברית" : "English";
-  button.title = english ? "מעבר לעברית" : "Switch to English";
+  document.querySelector(`#language input[value="${document.documentElement.lang}"]`).checked = true;
 }
 
 export function setupLanguage(refresh) {
-  document.querySelector("#language").onclick = () => {
-    english = !english;
+  document.querySelector("#language").onchange = event => {
+    english = event.target.value === "en";
     translatePage();
     try {
       localStorage.setItem(preference, document.documentElement.lang);

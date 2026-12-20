@@ -33,7 +33,10 @@
               <button type="button" value="dark" data-aria-label="darkTheme"><span data-icon="moon"></span></button>
             </div>
           </div>
-          <button id="language" type="button"><span data-icon="globe"></span><span></span></button>
+          <div id="language" dir="ltr" role="radiogroup" data-aria-label="language">
+            <label lang="en"><input type="radio" name="language" value="en">English</label>
+            <label lang="he"><input type="radio" name="language" value="he">עברית</label>
+          </div>
           <button id="add" class="add" type="button" data-aria-label="add"><span data-icon="plus"></span><span data-text="add"></span></button>
         </div>
       </header>
