@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import items
+from . import items, journal
 from .database import DEFAULT_DB, initialize
 
 STATIC = Path(__file__).with_name("static")
@@ -23,6 +23,7 @@ def create_app(db_path: Path = DEFAULT_DB) -> FastAPI:
     app.state.db_path = db_path
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     app.include_router(items.router)
+    app.include_router(journal.router)
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
     @app.get("/")

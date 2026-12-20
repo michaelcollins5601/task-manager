@@ -1,0 +1,79 @@
+#journal {
+  --muted: #50665e;
+  padding: 30px 32px;
+  background: var(--tint);
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+}
+#journal-title {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+#journal-title svg { color: var(--green); width: 1.15em; height: 1.15em; }
+#journal h3 { font-size: 1.375rem; }
+#journal p { font-size: 1.0625rem; color: var(--muted); }
+.date-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 4px;
+  margin: 24px -8px;
+}
+.date-controls time { display: block; font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.date-controls .icon-button { color: var(--ink); }
+#today { font-weight: 650; color: var(--green); padding: 3px 10px; }
+.date-controls button:hover { background: #d4f0e4; }
+#day-error { padding-bottom: 12px; color: #8d3418; }
+#day-error button { text-decoration: underline; }
+#journal[aria-busy] { cursor: progress; }
+#journal[aria-busy] button { pointer-events: none; }
+.activities, .rating { padding-top: 24px; border-top: 1px solid #c9ded5; }
+.activities { padding-bottom: 28px; }
+#choices {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#choices:empty { display: none; }
+#journal-empty { padding-top: 16px; }
+.chip {
+  background: white;
+  border: 1px solid #cadad2;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 500;
+  min-height: 42px;
+  max-width: 100%;
+  padding: 8px 20px;
+  border-radius: 13px;
+  transition: background-color .16s ease-out, border-color .16s ease-out;
+}
+.chip svg { display: none; width: 18px; height: 18px; stroke-width: 2.6; }
+.chip:hover { border-color: var(--green); }
+.chip[aria-pressed="true"] {
+  border-color: #a7dfc6;
+  color: #005d45;
+  background: #c3f2dc;
+  padding-inline: 8px;
+}
+.chip[aria-pressed="true"] svg { display: block; }
+#stars { display: flex; justify-content: space-between; margin: 20px auto 8px; max-width: 315px; }
+#stars button { color: #61786e; width: 48px; height: 48px; }
+#stars svg { width: 34px; height: 34px; stroke-width: 1.5; }
+#stars .filled svg { color: var(--green); fill: currentColor; }
+#rating-description { text-align: center; }
+
+@media (min-width: 851px) and (max-width: 1030px), (max-width: 520px) {
+  #journal { padding: 22px 20px; }
+  #journal-title { font-size: 1.75rem; }
+  #journal h3 { font-size: 1.25rem; }
+  .date-controls time { font-size: 1.125rem; }
+  #choices { gap: 8px; }
+  .chip { font-size: 1rem; }
+}

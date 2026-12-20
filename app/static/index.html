@@ -8,6 +8,7 @@
   <link rel="icon" href="/static/check.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/css/base.css">
   <link rel="stylesheet" href="/static/css/tasks.css">
+  <link rel="stylesheet" href="/static/css/journal.css">
   <script type="module" src="/static/js/main.js"></script>
 </head>
 <body>
@@ -43,6 +44,31 @@
         <summary><span data-icon="left"></span>הושלמו <span class="count"></span></summary>
         <div class="rows"></div>
       </details>
+    </section>
+    <section id="journal" aria-labelledby="journal-title">
+      <h2 id="journal-title"><span data-icon="calendar"></span>יומן יומי</h2>
+      <div class="date-controls">
+        <button type="button" class="icon-button" id="previous" aria-label="ליום הקודם" title="ליום הקודם"><span data-icon="right"></span></button>
+        <div>
+          <time aria-live="polite"></time>
+          <button type="button" id="today">היום</button>
+        </div>
+        <button type="button" class="icon-button" id="next" aria-label="ליום הבא" title="ליום הבא"><span data-icon="left"></span></button>
+      </div>
+      <div id="day-error" role="alert" hidden>
+        לא ניתן לטעון את היום שנבחר.
+        <button type="button">ניסיון חוזר</button>
+      </div>
+      <div class="activities">
+        <h3 id="activities-title">מה הספקתי</h3>
+        <p id="journal-empty">המשימות שתוסיף לרשימה יופיעו כאן לסימון.</p>
+        <div id="choices" role="group" aria-labelledby="activities-title"></div>
+      </div>
+      <div class="rating">
+        <h3 id="rating-title">הספק ביחס לציפיות</h3>
+        <div id="stars" role="group" aria-labelledby="rating-title"></div>
+        <p id="rating-description" aria-live="polite"></p>
+      </div>
     </section>
   </main>
   <p id="loading" role="status">בטעינה…</p>
