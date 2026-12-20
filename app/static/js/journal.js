@@ -25,6 +25,8 @@ export function setupJournal(items, date, entry) {
   const stars = document.querySelector("#stars");
   const description = document.querySelector("#rating-description");
   let selected = new Set(entry.item_ids);
+  // Keep names for queued day edits, which contain just IDs and a rating.
+  const archived = new Map(Object.entries(entry.archived ?? {}));
   let rating = entry.rating;
   let loading = false;
 
@@ -51,6 +53,7 @@ export function setupJournal(items, date, entry) {
       const data = await read("/api/days/" + dayKey(target));
       date = target;
       selected = new Set(data.item_ids);
+      for (const [id, name] of Object.entries(data.archived ?? {})) archived.set(id, name);
       rating = data.rating;
       showDate();
       refreshChoices();
@@ -103,6 +106,16 @@ export function setupJournal(items, date, entry) {
       };
       choices.append(chip);
     }
+    for (const id of selected) {
+      if (!archived.has(id)) continue;
+      const record = document.createElement("span");
+      record.className = "chip archived";
+      record.title = "פעילות שנשמרה ביומן לאחר מחיקת המשימה";
+      const label = document.createElement("bdi");
+      label.textContent = archived.get(id);
+      record.append(icon("check"), label);
+      choices.append(record);
+    }
     document.querySelector("#journal-empty").hidden = !!choices.childElementCount;
   }
 
@@ -136,5 +149,9 @@ export function setupJournal(items, date, entry) {
   showDate();
   refreshChoices();
   showRating();
-  return refreshChoices;
+  function itemDeleted(item) {
+    archived.set(item.id, item.name);
+    refreshChoices();
+  }
+  return { refreshChoices, itemDeleted };
 }

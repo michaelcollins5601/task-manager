@@ -4,6 +4,21 @@ from .support import AppTest
 
 
 class ItemTests(AppTest):
+    def test_delete_active_and_finished_tasks_is_retry_safe(self):
+        active = self.add_item()
+        finished = self.add_item()
+        kept = self.add_item()
+        self.client.put(
+            f"/api/items/{finished}",
+            json={"name": "Example", "group_name": "Test", "finished": True},
+        )
+        for item in (active, finished, finished):
+            response = self.client.delete(f"/api/items/{item}")
+            self.assertEqual(response.status_code, 204)
+            self.assertEqual(response.content, b"")
+        with self.open_app() as reopened:
+            self.assertEqual([item["id"] for item in reopened.get("/api/items").json()], [kept])
+
     def test_empty_then_create_rename_finish_and_restore(self):
         self.assertEqual(self.client.get("/api/items").json(), [])
         item_id = self.add_item()

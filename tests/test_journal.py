@@ -8,6 +8,31 @@ EMPTY = {"rating": None, "item_ids": []}
 
 
 class JournalTests(AppTest):
+    def test_delete_keeps_only_recorded_names_and_preserves_other_selections(self):
+        removed = self.add_item("Activity")
+        kept = self.add_item("Other")
+        self.client.put(TODAY, json={"rating": 4, "item_ids": [removed, kept]})
+        self.client.put(YESTERDAY, json={"rating": 2, "item_ids": [removed]})
+        for _ in range(2):
+            self.assertEqual(self.client.delete(f"/api/items/{removed}").status_code, 204)
+        with self.open_app() as reopened:
+            today = reopened.get(TODAY).json()
+            self.assertCountEqual(today["item_ids"], [removed, kept])
+            self.assertEqual(today["archived"], {removed: "Activity"})
+            self.assertEqual(today["rating"], 4)
+            yesterday = reopened.get(YESTERDAY).json()
+            self.assertEqual(yesterday["item_ids"], [removed])
+            self.assertEqual(yesterday["rating"], 2)
+            self.assertEqual(yesterday["archived"], {removed: "Activity"})
+            self.assertEqual(reopened.get("/api/days/2028-03-02").json(), EMPTY)
+
+            # Rating changes and clearing the active selection leave the label intact.
+            for selected in ([removed], []):
+                response = reopened.put(TODAY, json={"rating": 5, "item_ids": selected})
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(reopened.get(TODAY).json(), yesterday | {"rating": 5})
+            self.assertEqual(reopened.get(YESTERDAY).json(), yesterday)
+
     def test_independent_dates_and_task_completion(self):
         self.assertEqual(self.client.get(TODAY).json(), EMPTY)
         item = self.add_item()

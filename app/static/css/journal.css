@@ -66,6 +66,16 @@
   padding-inline: 8px;
 }
 .chip[aria-pressed="true"] svg { display: block; }
+.chip.archived {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px dashed #8eaaa0;
+  padding-inline: 8px;
+}
+.chip.archived svg { display: block; }
 .chip bdi { min-width: 0; }
 #stars { display: flex; justify-content: space-between; margin: 20px auto 8px; max-width: 315px; }
 #stars button { color: #61786e; width: 48px; height: 48px; }

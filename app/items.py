@@ -41,3 +41,20 @@ def save_item(item_id: UUID, item: ItemData, db: Database) -> Item:
             (str(item_id), item.name, item.group_name, item.note, item.finished),
         )
     return Item(id=item_id, **item.model_dump())
+
+
+@router.delete("/{item_id}", status_code=204)
+def delete_item(item_id: UUID, db: Database) -> None:
+    """Preserve recorded days and remove the task atomically, even on retry."""
+    key = (str(item_id),)
+    with db:
+        db.execute(
+            """
+            INSERT INTO journal_history (day, item_id, name)
+            SELECT day, item_id, name FROM day_items JOIN items ON items.id = item_id
+            WHERE item_id = ?
+            """,
+            key,
+        )
+        db.execute("DELETE FROM day_items WHERE item_id = ?", key)
+        db.execute("DELETE FROM items WHERE id = ?", key)
