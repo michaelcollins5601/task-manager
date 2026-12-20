@@ -5,6 +5,9 @@
   border-radius: 24px;
   overflow-wrap: anywhere;
 }
+@media (min-width: 851px) {
+  #journal { position: sticky; top: 16px; }
+}
 #journal-title {
   display: flex;
   gap: 14px;
@@ -63,6 +66,7 @@
   padding-inline: 8px;
 }
 .chip[aria-pressed="true"] svg { display: block; }
+.chip bdi { min-width: 0; }
 #stars { display: flex; justify-content: space-between; margin: 20px auto 8px; max-width: 315px; }
 #stars button { color: #61786e; width: 48px; height: 48px; }
 #stars svg { width: 34px; height: 34px; stroke-width: 1.5; }

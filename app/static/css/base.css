@@ -77,6 +77,9 @@ main {
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .icon-button { width: 40px; height: 40px; flex: none; color: var(--green); }
 .icon-button:hover { background: var(--tint); }
+.list-actions { display: flex; align-items: center; gap: 6px; }
+.jump { display: none; }
+#tasks, #journal { scroll-margin-top: 16px; }
 #loading { text-align: center; margin: 64px auto; color: var(--muted); }
 #error {
   position: sticky;
@@ -94,8 +97,27 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 
 @media (max-width: 850px) {
   main { max-width: 640px; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-block: 24px; }
+  .jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 40px;
+    min-height: 40px;
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .jump:hover { background: #d8f3e6; }
 }
 @media (max-width: 520px) {
   h1 { font-size: 1.75rem; }
   h2 { font-size: 1.25rem; }
+  .list-actions .jump span { display: none; }
+  .list-header { gap: 4px; }
+}
+@media (max-width: 375px) {
+  h1 { font-size: 1.5rem; }
+  .list-actions .add span { display: none; }
 }
