@@ -1,6 +1,6 @@
 import { deleteCategory, remove, save } from "./api.js";
 import { confirmDeletion } from "./deletion.js";
-import { editCategory } from "./category-editor.js";
+import { editCategory, chooseCategory } from "./category-editor.js";
 import { icon } from "./icons.js";
 import { groupIcons, setupComposer } from "./composer.js";
 
@@ -162,12 +162,23 @@ export function setupTasks(items, categoryNames, journal) {
     };
     const name = editable(item, "name", update);
     const note = editable(item, "note", update);
+    const move = button("", "move icon-button", "move");
+    move.onclick = () => chooseCategory(item, categories, destination => {
+      if (item.group_name === destination) return;
+      categories.add(destination);
+      item.group_name = destination;
+      persist(item);
+      render();
+      document.querySelector(`.row[data-id="${item.id}"] .move`).focus();
+    });
     const trash = button("", "delete", "trash");
     trash.onclick = () => confirmDelete(item, row);
     function labels() {
       const action = item.finished ? "החזרת משימה לרשימה" : "סימון כהושלמה";
       toggle.title = action;
       toggle.setAttribute("aria-label", action + " " + item.name);
+      move.title = "העברה לקטגוריה אחרת";
+      move.setAttribute("aria-label", "העברת משימה " + item.name);
       trash.title = "מחיקת משימה";
       trash.setAttribute("aria-label", "מחיקת משימה " + item.name);
       name.setAttribute("aria-label", "עריכת שם " + item.name);
@@ -181,7 +192,7 @@ export function setupTasks(items, categoryNames, journal) {
       persist(item, true);
     }
     labels();
-    row.append(toggle, name, note, trash);
+    row.append(toggle, name, note, move, trash);
     return row;
   }
 

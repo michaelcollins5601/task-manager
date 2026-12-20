@@ -1,6 +1,7 @@
 const paths = {
   plus: "M12 4v16M4 12h16",
   close: "M6 6l12 12M6 18L18 6",
+  move: "M20 11V8H11L8 5H3v14h8m2-3h9m-4-4 4 4-4 4",
   trash: "M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7",
   check: "m4 12 5 5L20 6",
   left: "m15 5-7 7 7 7",
