@@ -78,3 +78,16 @@ export async function deleteCategory(name, items) {
   }
   if (!response.ok) throw new Error("המחיקה נכשלה. אפשר לנסות שוב.");
 }
+
+export async function renameCategory(name, newName) {
+  if (pending.length) throw new Error("יש להמתין לשמירת השינויים ולנסות שוב.");
+  const response = await fetch("/api/categories", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, new_name: newName }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (response.status === 409) throw new Error("כבר קיימת קטגוריה בשם הזה.");
+  if (response.status === 404) throw new Error("הקטגוריה השתנתה. יש לרענן את הדף.");
+  if (!response.ok) throw new Error("שינוי השם נכשל. אפשר לנסות שוב.");
+}

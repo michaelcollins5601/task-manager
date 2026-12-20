@@ -62,7 +62,7 @@ button.blank svg { width: 17px; height: 17px; }
 @media (hover: hover) {
   .row:not(:hover, :focus-within) :is(button.blank, .delete) { opacity: 0; }
 }
-#confirm-delete {
+dialog {
   width: min(390px, 92vw);
   padding: 24px;
   border: 0;
@@ -70,7 +70,7 @@ button.blank svg { width: 17px; height: 17px; }
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-#confirm-delete::backdrop { background: rgb(18 37 31 / 35%); }
+dialog::backdrop { background: rgb(18 37 31 / 35%); }
 #confirm-delete p { margin-block: 12px 24px; color: var(--muted); }
 #confirm-delete form { display: flex; justify-content: end; gap: 12px; }
 #confirm-delete button { padding: 9px 18px; font-weight: 600; background: #edf2ef; }
@@ -110,5 +110,16 @@ summary::-webkit-details-marker { display: none; }
 .group-choice > .delete { flex: 0 0 40px; }
 #confirm-delete #delete-error { color: #a12d22; }
 @media (hover: hover) {
-  #groups header:not(:hover, :focus-within) .delete { opacity: 0; }
+  #groups header:not(:hover, :focus-within) :is(.delete, .rename) { opacity: 0; }
 }
+
+.group-actions, .group-choice > .rename { flex: none; }
+.group-choice:has(.rename:not([hidden])) { flex-basis: 220px; }
+#groups .rename.icon-button, .rename { color: var(--muted); margin: 0; }
+#groups .rename.icon-button svg, .rename svg { width: 18px; height: 18px; }
+#category-editor form { display: grid; gap: 18px; }
+#category-editor [role="alert"] { color: #a12d22; }
+.editor-field > * { width: 100%; }
+.editor-actions { display: flex; justify-content: end; gap: 12px; }
+.editor-actions .cancel { padding: 8px 16px; background: #edf2ef; }
+.editor-actions .cancel:hover { background: var(--line); }

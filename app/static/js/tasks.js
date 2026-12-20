@@ -1,5 +1,6 @@
 import { deleteCategory, remove, save } from "./api.js";
 import { confirmDeletion } from "./deletion.js";
+import { editCategory } from "./category-editor.js";
 import { icon } from "./icons.js";
 import { groupIcons, setupComposer } from "./composer.js";
 
@@ -79,7 +80,23 @@ export function setupTasks(items, categoryNames, journal) {
     persist(item);
     render();
     groups.querySelector(`[data-id="${item.id}"] .name`).focus();
-  }, confirmCategory);
+  }, confirmCategory, rename);
+
+  function rename(name) {
+    editCategory(name, newName => {
+      const names = [...categories];
+      categories.clear();
+      for (const value of names) categories.add(value === name ? newName : value);
+      for (const item of items) {
+        if (item.group_name === name) item.group_name = newName;
+      }
+      composer.renamed(name, newName);
+      journal.refreshChoices();
+      render();
+      const item = items.find(item => !item.finished && item.group_name === newName);
+      if (item) groups.querySelector(`[data-id="${item.id}"]`).closest("section").querySelector(".rename").focus();
+    });
+  }
 
   function removeFromList(removed) {
     const ids = new Set(removed.map(item => item.id));
@@ -192,7 +209,9 @@ export function setupTasks(items, categoryNames, journal) {
       actions.className = "group-actions";
       const trash = button("מחיקת הקטגוריה " + name, "delete", "trash");
       trash.onclick = () => confirmCategory(name);
-      actions.append(trash, plus);
+      const pencil = button("שינוי שם הקטגוריה " + name, "rename icon-button", "art");
+      pencil.onclick = () => rename(name);
+      actions.append(pencil, trash, plus);
       header.append(title, actions);
       section.append(header, ...entries.map(makeRow));
       groups.append(section);
@@ -201,7 +220,7 @@ export function setupTasks(items, categoryNames, journal) {
     finished.querySelector(".count").textContent = done.length;
     finished.querySelector(".rows").replaceChildren(...done.map(makeRow));
     empty.hidden = !!items.length;
-    if (!items.length) composer.showForm();
+    if (!items.length && document.querySelector("#composer").hidden) composer.showForm();
   }
 
   render();
