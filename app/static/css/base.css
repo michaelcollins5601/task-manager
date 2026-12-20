@@ -147,7 +147,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
   position: relative;
   text-align: center;
   min-width: 30px;
-  line-height: 24px;
+  line-height: 26px;
   border-radius: inherit;
 }
 #language label:has(:checked), #language label:hover { color: var(--green); }
