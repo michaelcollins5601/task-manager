@@ -38,7 +38,7 @@ Open [the local app](http://127.0.0.1:8765/) in a modern browser. Keep the termi
 
 ## Personal data
 
-A new installation starts empty. The default SQLite file lives at `~/.local/share/task-manager/tasks.sqlite3`, outside the repository. Everything in it stays local. The app has no account, synchronization or automatic backup. For a manual backup, stop the server and copy the database to a private location. Keep it outside the repository.
+A new installation includes six default categories and starts with no tasks or journal entries. The default SQLite file lives at `~/.local/share/task-manager/tasks.sqlite3`, outside the repository. Everything in it stays local. The app has no account, synchronization or automatic backup. For a manual backup, stop the server and copy the database to a private location. Keep it outside the repository.
 
 The server listens only on the loopback interface. Use one active editing tab. Independent tabs can overwrite each other's edits. A failed save leaves the edit in the open tab. Retry before closing or refreshing.
 
