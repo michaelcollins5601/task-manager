@@ -25,6 +25,7 @@ export const messages = {
   journal: ["יומן יומי", "Daily journal"],
   toTasks: ["למשימות", "Tasks"],
   previous: ["ליום הקודם", "Previous day"],
+  chooseDate: ["בחירת תאריך ביומן", "Choose journal date"],
   today: ["היום", "Today"],
   next: ["ליום הבא", "Next day"],
   dayError: ["לא ניתן לטעון את היום שנבחר.", "Couldn’t load this day."],

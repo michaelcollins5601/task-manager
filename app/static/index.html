@@ -73,7 +73,13 @@
       <div class="date-controls">
         <button type="button" class="icon-button" id="previous" data-aria-label="previous" data-title="previous"><span data-icon="right"></span></button>
         <div>
-          <time aria-live="polite"></time>
+          <div class="journal-date">
+            <button type="button" id="choose-date" data-title="chooseDate">
+              <time aria-live="polite"></time><span data-icon="calendar"></span>
+            </button>
+            <input id="journal-date" type="date" min="0001-01-01" max="9999-12-31"
+                   data-aria-label="chooseDate" tabindex="-1">
+          </div>
           <button type="button" id="today" data-text="today"></button>
         </div>
         <button type="button" class="icon-button" id="next" data-aria-label="next" data-title="next"><span data-icon="left"></span></button>
