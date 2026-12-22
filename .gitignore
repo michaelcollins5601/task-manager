@@ -11,3 +11,8 @@ data/
 .vscode/
 .playwright-cli/
 output/
+
+# Local project planning documents
+/DESIGN.md
+/PLAN.md
+/PRODUCT.md
