@@ -1,3 +1,4 @@
+import { setupCalendar } from "./calendar.js";
 import { categoryLabel, t, locale } from "./i18n.js";
 import { read, save } from "./api.js";
 import { icon } from "./icons.js";
@@ -14,7 +15,7 @@ export function setupJournal(items, date, entry, categories) {
   const journal = document.querySelector("#journal");
   const time = journal.querySelector("time");
   const chooseDate = journal.querySelector("#choose-date");
-  const picker = journal.querySelector("#journal-date");
+
   const today = document.querySelector("#today");
   const error = document.querySelector("#day-error");
   const choices = document.querySelector("#choices");
@@ -40,7 +41,6 @@ export function setupJournal(items, date, entry, categories) {
       weekday: "long", day: "numeric", month: "long",
       year: date.getFullYear() === now.getFullYear() ? undefined : "numeric",
     });
-    picker.value = time.dateTime;
     chooseDate.setAttribute("aria-label", t("chooseDate") + ", " + time.textContent);
     today.textContent = dayKey(now) === dayKey(date) ? t("today") : t("backToday");
   }
@@ -79,23 +79,7 @@ export function setupJournal(items, date, entry, categories) {
   }
   document.querySelector("#previous").onclick = () => move(-1);
   document.querySelector("#next").onclick = () => move(1);
-  chooseDate.onclick = () => {
-    if (loading) return;
-    picker.value = dayKey(date);
-    try {
-      picker.showPicker();
-    } catch {
-      // Browsers without a picker API can still edit a native date field.
-      picker.removeAttribute("tabindex");
-      picker.focus();
-    }
-  };
-  picker.onchange = () => {
-    const value = picker.value;
-    const valid = picker.validity.valid;
-    picker.value = dayKey(date);
-    if (value && valid && value !== picker.value) openDay(new Date(value + "T12:00:00"));
-  };
+  setupCalendar(chooseDate, () => date, openDay);
   today.onclick = () => openDay(new Date());
   window.addEventListener("focus", showDate);
 

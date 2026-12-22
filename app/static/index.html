@@ -74,11 +74,21 @@
         <button type="button" class="icon-button" id="previous" data-aria-label="previous" data-title="previous"><span data-icon="right"></span></button>
         <div>
           <div class="journal-date">
-            <button type="button" id="choose-date" data-title="chooseDate">
+            <button type="button" id="choose-date" aria-haspopup="dialog" aria-expanded="false" aria-controls="journal-calendar" data-title="chooseDate">
               <time aria-live="polite"></time><span data-icon="calendar"></span>
             </button>
-            <input id="journal-date" type="date" min="0001-01-01" max="9999-12-31"
-                   data-aria-label="chooseDate" tabindex="-1">
+            <div id="journal-calendar" role="dialog" data-aria-label="chooseDate" hidden>
+              <div class="calendar-toolbar">
+                <div class="calendar-heading">
+                  <select id="calendar-month" data-aria-label="month"></select>
+                  <input id="calendar-year" type="number" min="1" max="9999" data-aria-label="year">
+                </div>
+                <button type="button" id="month-prev" data-aria-label="previousMonth"><span data-icon="left"></span></button>
+                <button type="button" id="month-next" data-aria-label="nextMonth"><span data-icon="right"></span></button>
+              </div>
+              <div class="calendar-week" aria-hidden="true"></div>
+              <div class="calendar-days"></div>
+            </div>
           </div>
           <button type="button" id="today" data-text="today"></button>
         </div>
